@@ -417,7 +417,8 @@ p,li,.sub,.lead,.sec-h p,.pg-it span,.ct span,.it span,.ps .tx span,.er p,.cena 
 .sm-htxt .sub{margin-left:auto;margin-right:auto}
 @media(min-width:1040px){
  .sm-hero .box{max-width:1320px}
- .sm-hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:28px;align-items:center}
+ .sm-hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
+ .sm-hgrid .vsl{margin:0 auto;max-width:380px}
  .sm-htxt{text-align:left;margin:0}
  .sm-htxt .selo,.sm-htxt .pre,.sm-htxt h1,.sm-htxt .sub{margin-left:0}
  .sm-htxt h1{font-size:clamp(34px,3.4vw,50px)}
@@ -430,7 +431,7 @@ p,li,.sub,.lead,.sec-h p,.pg-it span,.ct span,.it span,.ps .tx span,.er p,.cena 
  .sm-hgrid{display:flex;flex-direction:column;align-items:center;text-align:center}
  .sm-htxt{display:contents}
  .sm-htxt .selo{order:1}.sm-htxt .pre{order:2}.sm-htxt h1{order:3}
- .sm-palco{order:4;width:100%;margin:22px auto 26px}
+ .sm-hgrid .vsl{order:4;width:100%;max-width:340px;margin:22px auto 26px}
  .sm-htxt .sub{order:5}.sm-htxt .acts{order:6}.sm-htxt .oks{order:7}
 }
 @media(max-width:1039px){.sm-htxt .sub{text-align:center;margin-left:auto;margin-right:auto}}
@@ -467,6 +468,13 @@ p,li,.sub,.lead,.sec-h p,.pg-it span,.ct span,.it span,.ps .tx span,.er p,.cena 
 .sm-pas>b{background:var(--navy);color:#fff}
 .sm-pas h3{color:var(--ink)}.sm-pas p{color:var(--ink2)}
 .sm-pas-y{background:#FFF8D6;border-color:#F2D46B}.sm-pas-y>b{background:var(--yel);color:#0b0b0b}
+
+/* 02/12: VSL no topo; notebook+celular+folha na seção de baixo */
+.sm-vtxt{max-width:820px;margin:0 auto;text-align:center}
+.sm-vtxt .sub{margin-left:auto;margin-right:auto}
+.sm-vtxt .acts{justify-content:center}
+.sm-vid .sm-palco{margin:40px auto 0;max-width:1080px;aspect-ratio:16/9.4}
+@media(max-width:700px){.sm-vid .sm-palco{aspect-ratio:16/12;margin-top:28px}}
 </style>
 </head>
 <body>
@@ -490,11 +498,7 @@ p,li,.sub,.lead,.sec-h p,.pg-it span,.ct span,.it span,.ps .tx span,.er p,.cena 
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>IA configura a loja para você</span>
       </div>
     </div>
-    <div class="sm-palco" aria-label="O Escala Certa no notebook, no celular e a escala impressa de um supermercado com 85 pessoas">
-      <figure class="sm-pfolha"><img src="/sm/imp-loja.webp" alt="Escala do mês impressa de um supermercado com 85 funcionários" width="1500" height="1043"></figure>
-      <figure class="sm-note"><div class="sm-note-tela"><img src="/sm/app-note.webp" alt="Escala da semana de um supermercado no computador" width="1600" height="1000"></div><div class="sm-note-base"></div></figure>
-      <figure class="sm-pfone"><div class="sm-fone"><img src="/sm/app-fone.webp" alt="Tela inicial do app no celular" width="560" height="1272"></div></figure>
-      <span class="sm-selo85"><b>85 pessoas</b>10 setores · escala em 1 toque</span>
+    <div class="vsl" id="vsl"><div class="vf"><video id="vslV" preload="none" playsinline poster="/sm/vsl-capa.webp" src="/sm/vsl-mercado.mp4"></video><button class="vp" type="button" id="vslP" aria-label="Assistir o vídeo de 3 minutos"><span class="vt">16/12: a 6×1 acaba<br><em>na semana mais cheia do ano.</em></span><span class="vb">▶</span><span class="vd">Assista · 3 min</span></button></div><p class="vcap">Veja o app montando a escala de um supermercado, setor por setor</p></div>
     </div></div>
   </div>
 </section>
@@ -625,14 +629,17 @@ p,li,.sub,.lead,.sec-h p,.pg-it span,.ct span,.it span,.ps .tx span,.er p,.cena 
 
 <section class="hero sm-vid">
   <div class="box">
-    <div class="hgrid">
-      <div>
-        <span class="kick" style="color:var(--yel)">Veja funcionando</span>
-        <h2 style="font-size:clamp(28px,4.6vw,42px);margin:10px 0 14px">3 minutos: a escala do seu mercado, setor por setor, na regra nova</h2>
-        <p class="sub">Caixa, açougue, padaria e hortifrúti com folgas, domingos e faltas resolvidos. Depois, faça o teste grátis com os números do seu mercado.</p>
-        <div class="acts"><a class="btn yel" href="#teste10">Fazer o teste grátis</a></div>
-      </div>
-      <div class="vsl" id="vsl"><div class="vf"><video id="vslV" preload="none" playsinline poster="/sm/vsl-capa.webp" src="/sm/vsl-mercado.mp4"></video><button class="vp" type="button" id="vslP" aria-label="Assistir o vídeo de 3 minutos"><span class="vt">16/12: a 6×1 acaba<br><em>na semana mais cheia do ano.</em></span><span class="vb">▶</span><span class="vd">Assista · 3 min</span></button></div><p class="vcap">Veja o app montando a escala de um supermercado, setor por setor</p></div>
+    <div class="sm-vtxt">
+      <span class="kick" style="color:var(--yel)">No escritório, no celular e no mural</span>
+      <h2 style="font-size:clamp(28px,4.6vw,42px);margin:10px 0 14px">A mesma escala no computador, no celular e impressa na copa</h2>
+      <p class="sub">Você monta no computador do escritório, confere no celular pelo corredor e imprime a folha de cada setor. Faça o teste grátis com os números do seu mercado.</p>
+      <div class="acts"><a class="btn yel" href="#teste10">Fazer o teste grátis</a></div>
+    </div>
+    <div class="sm-palco" aria-label="O Escala Certa no notebook, no celular e a escala impressa de um supermercado com 85 pessoas">
+      <figure class="sm-pfolha"><img src="/sm/imp-loja.webp" alt="Escala do mês impressa de um supermercado com 85 funcionários" width="1500" height="1043"></figure>
+      <figure class="sm-note"><div class="sm-note-tela"><img src="/sm/app-note.webp" alt="Escala da semana de um supermercado no computador" width="1600" height="1000"></div><div class="sm-note-base"></div></figure>
+      <figure class="sm-pfone"><div class="sm-fone"><img src="/sm/app-fone.webp" alt="Tela inicial do app no celular" width="560" height="1272"></div></figure>
+      <span class="sm-selo85"><b>85 pessoas</b>10 setores · escala em 1 toque</span>
     </div>
   </div>
 </section>
