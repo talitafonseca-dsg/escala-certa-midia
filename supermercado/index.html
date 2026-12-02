@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escala Certa para supermercado · escala 5x2 por setor, pronta para imprimir</title>
+<meta name="description" content="A escala 5x2 do supermercado setor por setor: caixa, açougue, padaria, hortifrúti e reposição. Imprime a folha de cada setor e o mês inteiro, confere a regra de 16/12 e mostra quem cobre a falta.">
+<meta name="theme-color" content="#0F1E3D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Escala Certa para supermercado">
+<meta property="og:url" content="https://escalacerta.agenciaiastudio.online/">
+<meta property="og:image" content="https://escalacerta.agenciaiastudio.online/w/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/w/icone.png">
+<meta property="og:description" content="Folgas e turnos em 1 toque, dentro da regra 5x2 de 16/12. Saiba quantas pessoas faltam antes de contratar. Pagamento único.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230F1E3D'/%3E%3Cg transform='translate(2 4) scale(.9)'%3E%3Cpath d='M70.5 29.5A29 29 0 1 0 47 79.5' fill='none' stroke='%23fff' stroke-width='16'/%3E%3Cpath d='M39 63.5 55.5 78 88 45.5' fill='none' stroke='%233B82F6' stroke-width='15'/%3E%3C/g%3E%3C/svg%3E">
+<!-- Pixel da Meta: Escala Certa -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1319509518947813');fbq('track','PageView');</script>
+<!-- Rastreio do painel (mypixelcanva) -->
+<script src="https://mypixelcanva.com/utm-tracker.js" defer></script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1319509518947813&ev=PageView&noscript=1"/></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 17/11/2026: página nova (oferta de janela até 16/12). */
+:root{--navy:#0F1E3D;--navy2:#16295A;--blue:#2563EB;--blue2:#3B82F6;--ink:#0F1E3D;--ink2:#3C4A68;--mute:#67728D;--line:#DCE6F5;--bg:#F4F7FC;--card:#fff;
+--ok:#0B7A45;--okBg:#E3F6EC;--bad:#C21A3A;--badBg:#FDECEF;--warn:#8A4B00;--warnBg:#FFF3D6;--yel:#FFD21F;
+--disp:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;--txt:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--txt);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em;line-height:1.1;margin:0}
+a{color:var(--blue)}img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+.box{max-width:1120px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 26px;border-radius:16px;font-weight:700;font-size:17.5px;text-decoration:none;border:0;text-align:center;line-height:1.2}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 14px 28px -14px rgba(37,99,235,.9)}
+.btn.pri:hover{background:#1D4FD8}
+.btn.yel{background:var(--yel);color:#0b0b0b;box-shadow:0 14px 28px -14px rgba(180,140,0,.8)}
+.btn.lin{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn small{display:block;font-weight:600;font-size:13px;opacity:.85}
+.kick{display:inline-block;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.sec{padding:64px 0}
+.sec-h{max-width:720px;margin:0 auto 30px;text-align:center}
+.sec-h h2{font-size:clamp(28px,4.6vw,42px);margin:8px 0 12px}.sec-h p{margin:0;color:var(--ink2);font-size:18px}
+
+/* barra de prazo */
+.prazo{position:sticky;top:0;z-index:40;background:#0b0b0b;color:#fff;font-size:14.5px}
+.prazo .box{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;text-align:center}
+.prazo b{color:var(--yel)}.prazo .cd{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);border-radius:8px;padding:2px 8px;font-weight:700}
+.prazo a{color:#fff;font-weight:700}
+
+/* topo */
+.hero{background:radial-gradient(900px 500px at 85% 10%,rgba(59,130,246,.45),transparent 60%),linear-gradient(160deg,#0B1730,#0F1E3D 45%,#16295A);color:#fff;padding:26px 0 70px;overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 21px var(--disp);letter-spacing:-.02em}.logo svg{width:36px;height:36px;border-radius:10px}
+.nav a.ent{color:#C8D7F5;font-weight:600;font-size:15px;text-decoration:none}
+.hgrid{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.hgrid{grid-template-columns:1.08fr .92fr}}
+.selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,210,31,.14);border:1px solid rgba(255,210,31,.45);color:var(--yel);font-weight:700;font-size:14.5px;padding:7px 14px;border-radius:99px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero .sub{font-size:19px;color:#D6E4FF;margin:0 0 26px;max-width:560px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .acts .btn.lin{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.oks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:#C8D7F5;font-size:15px}
+.oks span{display:inline-flex;align-items:center;gap:7px}.oks svg{width:18px;height:18px;color:#4ADE80;flex:none}
+.foto{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.14);background:#0B1730}
+.foto img{width:100%;height:auto}
+.foto .leg{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(11,23,48,.82);backdrop-filter:blur(6px);color:#fff;border-radius:16px;padding:12px 14px;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.foto .leg b{color:var(--yel)}
+/* mockup do topo: dois celulares com telas reais do app e selos */
+.mock{position:relative;height:680px;max-width:560px;width:100%;margin:0 auto}
+.mock .brilho{position:absolute;inset:8% 4% 6%;background:radial-gradient(closest-side,rgba(59,130,246,.55),rgba(255,210,31,.12) 60%,transparent);filter:blur(10px)}
+.ph{position:absolute;background:#05070d;border-radius:46px;padding:9px;box-shadow:0 50px 90px -30px rgba(0,0,0,.75),inset 0 0 0 2px #2a2f3a}
+.ph:before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:80px;height:22px;border-radius:12px;background:#05070d;z-index:2}
+.ph .scr{background:linear-gradient(#E3ECFB,#EAF1FB);border-radius:38px;overflow:hidden;padding-top:34px}
+.ph img{width:100%;height:auto;display:block}
+.ph1{width:280px;right:6%;top:6px;transform:rotate(4deg);z-index:2}
+.ph2{width:228px;left:2%;top:86px;transform:rotate(-8deg);z-index:1;filter:brightness(.93)}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px 10px 10px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);animation:flut 5s ease-in-out infinite}
+.chip i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--okBg);color:var(--ok)}
+.chip b{display:block;font-size:15px;line-height:1.15}.chip small{display:block;font-size:12.5px;color:var(--mute)}
+.chip.c1{right:0;top:120px}.chip.c2{left:0;top:30px;animation-delay:-1.6s}.chip.c2 i{background:#FFF3C4;color:#8A6200}
+.chip.c3{left:6%;bottom:40px;animation-delay:-3.2s}.chip.c3 i{background:#E4ECFB}
+@keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:600px){.hero{padding-bottom:36px}.mock{height:536px}.ph1{width:218px;right:2%}.ph2{width:178px;left:0;top:70px}.ph{border-radius:36px;padding:7px}.ph .scr{border-radius:30px;padding-top:27px}.ph:before{top:14px;width:62px;height:17px}
+.chip{padding:8px 11px 8px 8px}.chip i{width:28px;height:28px}.chip b{font-size:13.5px}.chip small{font-size:11.5px}.chip.c1{top:auto;bottom:118px;right:0}.chip.c2{top:300px}.chip.c3{bottom:26px;left:2%}}
+@media(prefers-reduced-motion:reduce){.chip{animation:none}}
+/* foto da padaria no fechamento */
+.fgrid{display:grid;gap:28px;align-items:center;text-align:left}@media(min-width:860px){.fgrid{grid-template-columns:.85fr 1.15fr}}
+.fgrid .foto{border:0;max-width:460px;margin:0 auto;width:100%}
+.final .fgrid h2,.final .fgrid p{margin-left:0;margin-right:0}
+@media(max-width:859px){.final .fgrid{text-align:center}}
+
+/* regra */
+.lei{display:grid;gap:14px}@media(min-width:800px){.lei{grid-template-columns:repeat(3,1fr)}}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.lc small{font-weight:700;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.lc .de{display:flex;align-items:baseline;gap:12px;margin:8px 0 6px}.lc .de s{color:var(--mute);font:700 28px var(--disp)}.lc .de b{font:800 46px var(--disp);color:var(--blue)}
+.lc p{margin:0;color:var(--ink2);font-size:16px}
+.fonte{text-align:center;color:var(--mute);font-size:14.5px;margin-top:18px}
+
+/* dor */
+.dor{background:#fff}
+.dgrid{display:grid;gap:30px;align-items:center}@media(min-width:900px){.dgrid{grid-template-columns:.9fr 1.1fr}}
+.dor .foto{border:0;box-shadow:0 30px 60px -30px rgba(15,30,61,.5)}
+.dor h2{font-size:clamp(28px,4.4vw,42px);margin:8px 0 14px}
+.dor .lead{color:var(--ink2);font-size:18px;margin:0 0 20px}
+.custos{display:grid;gap:12px}
+.ct{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ct i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--badBg);color:var(--bad);font:800 16px var(--disp);font-style:normal}
+.ct b{display:block;font-size:17px}.ct span{color:var(--ink2);font-size:15.5px}
+
+/* diagnóstico */
+.dg{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 30px 60px -36px rgba(15,30,61,.4)}
+.dg-f{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.dg-f label{display:grid;gap:8px;font-weight:700;font-size:15px;color:var(--ink2)}
+.st{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;padding:4px}
+.st button{width:46px;height:46px;border-radius:11px;border:0;background:var(--bg);font-size:24px;font-weight:700;color:var(--ink)}
+.st output{font:800 26px var(--disp)}
+.dg-d{grid-column:1/-1;display:grid;gap:8px;font-weight:700;font-size:15px;color:var(--ink2)}
+.ch{display:flex;gap:8px;flex-wrap:wrap}.ch button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--ink);padding:0 10px}
+.ch button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dg-r{margin:18px 0 16px;border-radius:18px;padding:16px 18px}
+.dg-r.bad{background:var(--badBg)}.dg-r.warn{background:var(--warnBg)}.dg-r.ok{background:var(--okBg)}
+.dg-r .big{font:800 23px/1.2 var(--disp);margin-bottom:8px}.dg-r.bad .big{color:var(--bad)}.dg-r.warn .big{color:var(--warn)}.dg-r.ok .big{color:var(--ok)}
+.dg-r ul{list-style:none;margin:0;padding:0}.dg-r li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid rgba(15,30,61,.08);font-size:15.5px}.dg-r li:first-child{border-top:0}
+.dg .btn{width:100%;flex-direction:column;gap:2px;padding:10px 20px}.dg-r li b{white-space:nowrap}.dg small.n{display:block;margin-top:10px;color:var(--mute);font-size:13.5px;text-align:center}
+
+/* como funciona */
+.passos{display:grid;gap:16px;counter-reset:p}@media(min-width:860px){.passos{grid-template-columns:repeat(3,1fr)}}
+.ps{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.ps .im{background:linear-gradient(160deg,#EAF1FB,#DCE8FB);padding:18px 18px 0;aspect-ratio:4/3;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ps .im img{width:78%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px -12px rgba(15,30,61,.35)}
+.ps .tx{padding:18px 20px 22px}
+.ps .im.gr{position:relative;padding:16px 0 0 16px;align-items:stretch;justify-content:flex-start}
+.ps .im.gr img{width:auto;height:100%;max-width:none;border-radius:14px 0 0 0}
+.ps .im.gr:after{content:"";position:absolute;top:0;right:0;bottom:0;width:44px;background:linear-gradient(90deg,rgba(220,232,251,0),#DCE8FB 85%)}.ps .tx b{display:flex;align-items:center;gap:10px;font:800 20px var(--disp);margin-bottom:6px}
+.ps .tx b:before{counter-increment:p;content:counter(p);width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.ps .tx span{color:var(--ink2);font-size:16px}
+
+/* comparativo */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;font-size:15.5px}
+.cmp th,.cmp td{padding:14px 12px;text-align:center;border-top:1px solid var(--line)}.cmp tr:first-child th{border-top:0}
+.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:600;color:var(--ink2)}
+.cmp thead th{background:var(--bg);font:800 16px var(--disp)}.cmp thead th.nos{background:var(--navy);color:#fff}
+.cmp td.nos{background:#F0F5FF;font-weight:700;color:var(--ink)}
+.cmp .s{color:var(--ok);font-weight:800}.cmp .n{color:var(--bad);font-weight:800}
+.cmpw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.cmp{font-size:13.5px;table-layout:fixed}.cmp th,.cmp td{padding:11px 5px}.cmp th:first-child,.cmp td:first-child{width:31%}.cmp thead th{font-size:14px}}
+.vC{white-space:nowrap}
+
+/* o que faz */
+.tudo{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.it{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.it .ic{flex:none;width:40px;height:40px;border-radius:12px;background:#E4ECFB;color:var(--blue);display:grid;place-items:center}.it .ic svg{width:22px;height:22px}
+.it b{display:block;font-size:16.5px}.it span{color:var(--ink2);font-size:15px}
+
+/* demo */
+.demo{background:linear-gradient(180deg,#fff,var(--bg))}
+.troca{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.troca button{border:0;background:none;padding:10px 16px;border-radius:10px;font-weight:700;color:var(--ink2)}.troca button.on{background:var(--navy);color:#fff}
+.janela{max-width:1040px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(15,30,61,.5);transition:max-width .3s}
+.janela.cel{max-width:400px;border-radius:34px;border:10px solid #0B1730}
+.barra{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}.barra i{width:10px;height:10px;border-radius:50%;background:#D0DAEA}.barra span{margin-left:8px}
+.janela.cel .barra{display:none}
+#ifDemo{width:100%;height:680px;border:0;display:block}
+.demo .depois{text-align:center;margin-top:26px}
+.demo .depois p{color:var(--ink2);margin:0 0 14px;font-size:18px}
+
+/* oferta */
+.oferta{background:linear-gradient(170deg,#0B1730,#0F1E3D 50%,#16295A);color:#fff}
+.oferta .sec-h p{color:#C8D7F5}.oferta .kick{color:var(--yel)}
+.cron{display:flex;justify-content:center;gap:10px;margin:0 auto 30px}
+.cron div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;min-width:74px;padding:10px 8px;text-align:center}
+.cron b{display:block;font:800 30px var(--disp);font-variant-numeric:tabular-nums}.cron small{color:#C8D7F5;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:350px){.cron{gap:6px}.cron div{min-width:60px;padding:10px 4px}}
+.planos{display:grid;gap:18px;max-width:900px;margin:0 auto;align-items:start}@media(min-width:820px){.planos{grid-template-columns:1.12fr .88fr}}
+.pl{background:#fff;color:var(--ink);border-radius:26px;padding:26px 24px;position:relative}
+.pl.rec{border:3px solid var(--yel);box-shadow:0 40px 80px -40px rgba(255,210,31,.55)}
+.pl .fita{position:absolute;top:-15px;left:24px;background:var(--yel);color:#0b0b0b;font-weight:800;font-size:13.5px;padding:6px 14px;border-radius:99px}
+.pl h3{font-size:26px}.pl .p0{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.preco b{font:800 52px var(--disp);letter-spacing:-.03em}.preco s{color:var(--mute);font-size:18px}
+.pl .dps{display:inline-block;background:var(--badBg);color:var(--bad);font-weight:700;font-size:14px;border-radius:10px;padding:5px 10px;margin:6px 0 14px}
+.pl ul{list-style:none;padding:0;margin:0 0 20px}.pl li{display:flex;gap:10px;padding:7px 0;font-size:16px}.pl li svg{flex:none;width:20px;height:20px;color:var(--ok);margin-top:2px}
+.pl li.plus svg{color:var(--blue)}.pl li b{font-weight:700}
+.pl .btn{width:100%}
+.pl .uma{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+.garantia{max-width:900px;margin:22px auto 0;display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 20px}
+.garantia .sl{flex:none;width:76px;height:76px;border-radius:50%;background:var(--yel);color:#0b0b0b;display:grid;place-items:center;text-align:center;font:800 26px/1 var(--disp)}.garantia .sl small{display:block;font-size:11px;font-weight:800}
+.garantia b{display:block;font-size:18px;margin-bottom:2px}.garantia span{color:#D6E4FF;font-size:15.5px}
+.pl .soma{margin:4px 0 14px;font-size:14.5px;line-height:1.45;color:#3C4A68;background:#FFF8DB;border:1px solid #F5DF8A;border-radius:12px;padding:10px 12px}.pl .soma s{color:var(--mute)}
+.plcmp{max-width:900px;margin:22px auto 0;overflow-x:auto}.plcmp table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;overflow:hidden;color:#fff;font-size:15px}.plcmp th,.plcmp td{padding:11px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}.plcmp th{font-size:15px}.plcmp td:first-child,.plcmp th:first-child{text-align:left;color:#D6E4FF;font-weight:500}.plcmp .c{background:rgba(250,204,21,.14);font-weight:700}.plcmp .n{color:#9FB0D0}.plcmp .t td{font-weight:800;border-bottom:0}@media (max-width:560px){.plcmp table{font-size:13.5px}.plcmp th,.plcmp td{padding:9px 7px}.plcmp td:first-child{padding-left:12px}}
+.pagam{text-align:center;color:#C8D7F5;font-size:14.5px;margin-top:16px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 18px}
+.faq summary{list-style:none;cursor:pointer;padding:17px 30px 17px 0;font-weight:700;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:12px;font:700 26px var(--disp);color:var(--blue)}
+.faq details[open] summary:after{content:"−"}
+.faq p{margin:0 0 18px;color:var(--ink2)}
+
+.final{background:var(--navy);color:#fff;text-align:center;padding:60px 0}
+.final h2{font-size:clamp(28px,4.4vw,40px);max-width:760px;margin:0 auto 14px}.final p{color:#C8D7F5;margin:0 auto 24px;max-width:600px}
+footer{background:#0B1730;color:#A9B6D3;font-size:14.5px;padding:40px 0 110px}
+footer .fg{display:grid;gap:24px}@media(min-width:800px){footer .fg{grid-template-columns:1.3fr 1fr 1fr}}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}footer a{color:#C8D7F5;display:block;margin:4px 0;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top:18px;font-size:13px;color:#8592AE}
+
+/* barra fixa no celular */
+.stk{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(15,30,61,.3);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.stk.on{transform:none}.stk div{line-height:1.15}.stk small{display:block;color:var(--mute);font-size:12.5px}.stk b{font:800 22px var(--disp)}
+.stk .btn{flex:1;min-height:50px;font-size:16.5px;padding:0 14px}
+@media(min-width:900px){.stk{display:none}}
+
+/* checkout */
+.ck{position:fixed;inset:0;z-index:60;background:rgba(8,15,32,.6);display:none;align-items:flex-end;justify-content:center}
+.ck.on{display:flex}@media(min-width:640px){.ck{align-items:center}}
+.ckb{background:#fff;width:100%;max-width:500px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));position:relative}
+@media(min-width:640px){.ckb{border-radius:24px}}
+.ckb h3{font-size:24px;margin:2px 0 14px}
+.ckb .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);font-size:24px;color:var(--ink)}
+.ck-pl{display:grid;gap:8px;margin-bottom:12px}
+.ck-pl label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.ck-pl label.on{border-color:var(--blue);background:#F3F7FF}
+.ck-pl input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.ck-pl span{flex:1}.ck-pl b{display:block}.ck-pl small{color:var(--mute);font-size:13.5px}.ck-pl em{font-style:normal;font:800 19px var(--disp)}
+.bumps{display:grid;gap:8px;margin-bottom:12px}
+.bump{display:flex;gap:12px;align-items:flex-start;border:2px dashed #F2B705;background:#FFFBEA;border-radius:16px;padding:12px 14px;cursor:pointer}
+.bump.on{border-style:solid;background:#FFF5C7}
+.bump input{width:22px;height:22px;accent-color:#0B7A45;flex:none;margin-top:2px}
+.bump b{display:block;font-size:15.5px}.bump small{display:block;color:var(--ink2);font-size:13.5px}.bump em{font-style:normal;font-weight:800;white-space:nowrap}
+.res{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 2px;margin-bottom:6px}.res span{color:var(--mute);font-size:14.5px}.res b{font:800 26px var(--disp)}
+#ckf label{display:block;font-weight:700;font-size:14.5px;margin:10px 0 5px;color:var(--ink2)}
+#ckf input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16.5px}
+#ckf input:focus{outline:3px solid #BFD3FB;border-color:var(--blue)}
+#ckf .btn{width:100%;margin-top:16px}
+.err{display:none;background:var(--badBg);color:var(--bad);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14.5px;margin-top:12px}
+.seguro{text-align:center;color:var(--mute);font-size:13.5px;margin:10px 0 0}
+</style>
+<script src="https://caixacheia.agenciaiastudio.online/d.js" defer></script><style>
+.hero .mock{display:none}
+.vsl{width:100%;max-width:360px;margin:0 auto}
+.vf{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#0B1022;border:6px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0B1022}
+.vp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;border:0;cursor:pointer;color:#fff;font:inherit;text-align:center;background:radial-gradient(circle at 70% 15%,rgba(255,190,90,.25),transparent 55%),linear-gradient(180deg,rgba(7,13,28,.55),rgba(7,13,28,.88))}
+.vp .vt{font-family:var(--disp);font-weight:800;font-size:28px;line-height:1.12;letter-spacing:-.02em}
+.vp .vt em{font-style:normal;color:var(--yel)}
+.vp .vb{width:96px;height:96px;border-radius:50%;background:var(--yel);color:#0F1E3D;display:flex;align-items:center;justify-content:center;font-size:40px;padding-left:6px;box-shadow:0 0 0 14px rgba(255,210,31,.22);animation:vpul 1.6s ease-in-out infinite}
+.vp .vd{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px}
+@keyframes vpul{50%{box-shadow:0 0 0 22px rgba(255,210,31,.08)}}
+.vcap{text-align:center;color:#B9C8E6;font-size:14px;margin:12px 0 0}
+@media(max-width:899px){.hgrid{display:flex;flex-direction:column;gap:0}.hgrid>div:first-child{display:contents}.hero .selo{order:1;align-self:flex-start}.hero h1{order:2}.hero .vsl{order:3;margin:4px auto 24px}.hero .sub{order:4}.hero .acts{order:5}.hero .oks{order:6}}
+.sobre{background:#fff}.sgrid{display:grid;gap:34px;align-items:center}@media(min-width:900px){.sgrid{grid-template-columns:.8fr 1.2fr}}
+.sfoto img{width:100%;max-width:380px;height:auto;border-radius:28px;display:block;margin:0 auto;box-shadow:0 30px 60px -30px rgba(15,30,61,.45)}
+.sobre .kick{color:var(--blue)}.sobre h2{font-family:var(--disp);font-size:clamp(28px,4vw,40px);line-height:1.1;margin:10px 0 14px;color:var(--ink)}
+.sobre p{color:var(--mute);font-size:18px;line-height:1.55;margin:0 0 14px}.sobre .ass{font-weight:700;color:var(--ink)}
+@media(max-width:899px){.sfoto img{max-width:300px}}
+.hl{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px;max-width:560px}.hl li{display:flex;gap:10px;align-items:flex-start;color:#fff;font-size:17px;line-height:1.4}.hl svg{flex:none;width:20px;height:20px;color:#4ADE80;margin-top:2px}
+@media(max-width:899px){.hero .hl{order:5}.hero .acts{order:6}.hero .oks{order:7}}
+.pre{display:block;color:#C8D7F5;font-weight:600;font-size:15px;margin:16px 0 -4px}@media(max-width:899px){.hero .pre{order:1;margin:14px 0 0}}
+.dor .fecha{margin:18px 0 18px;font-size:18px;color:var(--ink)}.dor .fecha b{color:var(--ink)}
+.erros{display:grid;gap:14px;max-width:900px;margin:0 auto}@media(min-width:800px){.erros{grid-template-columns:1fr 1fr}}
+.er{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}.er small{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--bad);background:var(--badBg);border-radius:8px;padding:3px 9px}
+.er h3{font-size:22px;margin:10px 0 8px}.er p{margin:0;color:var(--ink2);font-size:16.5px}
+.virada{max-width:760px;margin:26px auto 0;text-align:center;font-size:19px;color:var(--ink2)}.virada b{color:var(--ink);font-family:var(--disp);font-size:clamp(22px,3vw,28px);display:block;margin-bottom:6px;line-height:1.2}
+.pq{list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:10px}.pq li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px}.pq svg{flex:none;width:22px;height:22px;color:var(--ok);margin-top:2px}
+.cena{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 24px;font-size:18px;color:var(--ink2);box-shadow:0 30px 60px -36px rgba(15,30,61,.35)}.cena p{margin:0 0 12px}.cena p:last-child{margin:0}.cena b{color:var(--ink)}
+.cam{display:grid;gap:14px;max-width:900px;margin:22px auto 0}@media(min-width:800px){.cam{grid-template-columns:1fr 1fr}}
+.cam div{border-radius:22px;padding:22px;font-size:17px}.cam .c1{background:var(--badBg);color:#5a1020}.cam .c2{background:var(--okBg);color:#06331d}.cam b{display:block;font-family:var(--disp);font-size:20px;margin-bottom:6px}
+.perigo{background:radial-gradient(700px 420px at 50% 38%,rgba(225,29,72,.38),transparent 70%),linear-gradient(165deg,#22040b,#4a0a17 55%,#650d20);color:#fff}
+.perigo .kick{color:#FF8FA3}.perigo .sec-h h2{color:#fff}.perigo .sec-h p{color:#FFD0D8}
+.pg-roda{display:grid;gap:14px;align-items:center;margin-top:8px}
+@media(min-width:980px){.pg-roda{grid-template-columns:1fr 340px 1fr;gap:22px}}
+.pg-col{display:grid;gap:14px}
+.pg-meio{display:grid;gap:14px}
+.pg-foto{border-radius:26px;overflow:hidden;border:3px solid rgba(255,90,115,.75);box-shadow:0 0 0 8px rgba(225,29,72,.18),0 40px 80px -30px rgba(0,0,0,.8)}
+.pg-foto img{width:100%;height:auto;display:block;filter:saturate(.85) contrast(1.05)}
+.pg-it{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,110,135,.35);border-radius:18px;padding:14px 15px}
+.pg-it i{flex:none;min-width:46px;height:46px;padding:0 6px;border-radius:12px;display:grid;place-items:center;background:#E11D48;color:#fff;font:800 15px var(--disp);font-style:normal;box-shadow:0 8px 20px -8px rgba(225,29,72,.9)}
+.pg-it b{display:block;font-size:16.5px;line-height:1.25;margin-bottom:3px;color:#fff}.pg-it span{color:#FFD6DD;font-size:14.5px;line-height:1.45}
+.pg-fecha{max-width:760px;margin:30px auto 20px;text-align:center;font-size:18px;color:#FFD0D8}.pg-fecha b{color:#fff}
+@media(max-width:979px){.pg-meio{display:contents}.pg-foto{order:-1;max-width:420px;margin:0 auto;width:100%}.pg-meio>.pg-it{order:2}}
+.dg2{max-width:720px}
+.dg-sal{grid-column:1/-1}.sal{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;min-height:54px}.sal span{font-weight:800;color:var(--ink2)}.sal input{flex:1;border:0;font:800 22px var(--disp);color:var(--ink);min-width:0;background:none}.sal input:focus{outline:none}
+.pv-t{font:800 18px var(--disp);margin:4px 0 8px}.pv-w{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+.pv{width:100%;border-collapse:collapse;font-size:13px;text-align:center}.pv .sx{display:none}@media(max-width:560px){.pv{font-size:12px;table-layout:fixed}.pv th,.pv td{padding:6px 1px}.pv td:first-child{padding-left:6px;width:46px}.pv .lg{display:none}.pv .sx{display:inline}.pv .cb .pouco{font-size:10.5px}}.pv th{background:var(--bg);padding:7px 4px;font-weight:800;color:var(--ink2)}.pv td{padding:6px 3px;border-top:1px solid var(--line)}.pv td:first-child{text-align:left;padding-left:10px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.pv .fo{background:#FFF3C4;color:#7A5300;font-weight:800;font-size:11.5px}.pv .tr{color:var(--ok);font-weight:800}.pv .fe{color:#A8B3C7;font-size:11.5px}.pv .mais{color:var(--mute);font-size:12.5px;text-align:center!important}
+.pv .cb td{font-weight:800;border-top:2px solid var(--line)}.pv .cb .ok{background:var(--okBg);color:var(--ok)}.pv .cb .pouco{background:#FDE2E7;color:var(--bad)}
+.pv-n{font-size:15px;color:var(--ink2);margin:10px 0 0}.pv-k{display:none;font-size:12.5px;color:var(--mute);margin:6px 0 0}@media(max-width:560px){.pv-k{display:block}}
+.dg-custo{display:none}.dg-custo.on{display:block;margin:16px 0 4px;background:linear-gradient(160deg,#4a0a17,#7a1024);color:#fff;border-radius:18px;padding:16px 18px}
+.dg-custo small{display:block;color:#FFC2CD;font-weight:700;font-size:14px}.dg-custo>b{display:block;font:800 38px/1.1 var(--disp);margin:4px 0 6px}.dg-custo span{display:block;color:#FFE1E6;font-size:15px}.dg-custo span b{color:var(--yel)}.dg-custo em{display:block;font-style:normal;color:#FFB3C0;font-size:12.5px;margin-top:8px}
+.dg2 .btn{margin-top:16px}
+@media(min-width:820px){.planos{grid-template-columns:1fr 1fr;align-items:stretch}}
+.pl{display:flex;flex-direction:column}.pl ul{flex:1}
+.pl.pl-tudo{border:3px solid #60A5FA;box-shadow:0 40px 80px -40px rgba(96,165,250,.55)}.pl.pl-tudo .fita{background:#2563EB;color:#fff}
+.pl .fitas{position:absolute;top:-15px;left:24px;right:24px;display:flex;flex-wrap:wrap;gap:6px}.pl .fitas .fita{position:static}.pl li.ia{display:flex;gap:10px;align-items:flex-start;margin:6px -12px 8px;padding:12px;border-radius:14px;background:linear-gradient(120deg,rgba(37,99,235,.12),rgba(124,58,237,.14));border:1px solid rgba(124,58,237,.28);line-height:1.4}.pl li.ia .ia-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2563EB,#7C3AED);font-size:16px}.pl li.ia span{font-size:14.5px}.ia-novo{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#fff;background:#7C3AED;padding:2px 7px;border-radius:999px;vertical-align:2px}.plcmp tr.ia-row td{background:rgba(124,58,237,.07);font-weight:600}.pl.pl-tudo .fita.f-mais{background:var(--yel);color:#0b0b0b}.pl li.todo{padding-bottom:2px;color:var(--ink)}
+@media(max-width:819px){.planos{gap:30px}}
+h1,h2,h3,.vt,.big,.pv-t,.virada b,.cam b,.fita,.btn,.dg-custo>b,.pg-it b,.ct b,.it b,.ps .tx b{text-wrap:balance}
+p,li,.sub,.lead,.sec-h p,.pg-it span,.ct span,.it span,.ps .tx span,.er p,.cena p,.cam div,.pv-n,.dg-custo span,small{text-wrap:pretty}
+.vp .vt em{display:inline-block;text-wrap:balance}
+.pq-sec{background:#fff}
+.pq-tipos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:960px;margin:-10px auto 28px}
+.pq-tipos span{padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14.5px;color:var(--ink)}
+.pq-g{display:grid;gap:14px;max-width:1040px;margin:0 auto}@media(min-width:700px){.pq-g{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.pq-g{grid-template-columns:repeat(3,1fr)}}
+.pq-c{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px;transition:transform .2s,box-shadow .2s}
+.pq-c:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(15,30,61,.35)}
+.pq-i{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center}.pq-i svg{width:28px;height:28px}
+.pq-c b{display:block;font:800 18px/1.2 var(--disp);color:var(--ink);margin:2px 0 5px;text-wrap:balance}.pq-c div span{display:block;color:var(--ink2);font-size:15.5px;line-height:1.45;text-wrap:pretty}
+.pq-v1 .pq-i{background:#E4ECFB;color:#2563EB}.pq-v2 .pq-i{background:#FFF3C4;color:#8A6200}.pq-v3 .pq-i{background:#E3F6EC;color:#0B7A45}
+.pq-v4 .pq-i{background:#EFEDFF;color:#5B4BD6}.pq-v5 .pq-i{background:#F9ECE7;color:#B4471C}.pq-v6 .pq-i{background:#FDECEF;color:#C21A3A}
+.pq-fim{max-width:720px;margin:28px auto 18px;text-align:center;font-size:18px;color:var(--ink2);text-wrap:pretty}.pq-fim b{color:var(--ink)}
+.marcas{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}.marcas span{padding:8px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:700;color:var(--ink);font-size:15px}
+</style>
+<style>.sm-hero .hgrid{align-items:center}
+.sm-hv{position:relative;display:flex;justify-content:center;padding:10px 0 40px}
+.sm-fone{width:min(300px,78vw);border-radius:38px;background:#0b0f1c;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12) inset}
+.sm-fone img{display:block;width:100%;height:auto;border-radius:29px}
+.sm-folha{background:#fff;padding:8px;border-radius:4px;box-shadow:0 24px 50px -18px rgba(0,0,0,.55)}
+.sm-folha img{display:block;width:100%;height:auto}
+.sm-folha-h{position:absolute;left:-6%;bottom:0;width:min(470px,92%);transform:rotate(-3deg)}
+@media(max-width:899px){.sm-folha-h{left:2%;width:96%;bottom:-6px}}
+.sm-regra{background:#0B1730;color:#fff;padding:26px 0 30px;border-top:1px solid rgba(255,255,255,.08)}
+.sm-regra-t{text-align:center;margin:0 0 14px;font-weight:700;color:var(--yel);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.sm-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:960px;margin:0 auto}
+@media(min-width:760px){.sm-nums{grid-template-columns:repeat(4,1fr)}}
+.sm-nums div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;text-align:center}
+.sm-nums b{display:block;font-family:var(--disp);font-size:30px;line-height:1.1}
+.sm-nums span{display:block;font-size:14.5px;color:#C8D7F5;margin-top:4px}
+.sm-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 18px}
+.sm-tabs button{font:inherit;font-weight:700;font-size:15.5px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;cursor:pointer}
+.sm-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sm-mural{background:#C99A62 radial-gradient(circle at 20% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/14px 14px;border:10px solid #8B5E34;border-radius:14px;padding:clamp(14px,3vw,34px);box-shadow:inset 0 0 30px rgba(0,0,0,.25),0 30px 60px -30px rgba(15,30,61,.5);min-height:200px;display:flex;align-items:center;justify-content:center}
+.sm-papel{display:none;margin:0;background:#fff;padding:clamp(6px,1.2vw,14px);border-radius:3px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transform:rotate(-.6deg);position:relative;width:100%;overflow-x:auto}
+.sm-papel.on{display:block}
+.sm-papel:before,.sm-papel:after{content:"";position:absolute;top:-7px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#C21A3A);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.sm-papel:before{left:18px}.sm-papel:after{right:18px}
+.sm-papel img{display:block;width:100%;min-width:640px;height:auto}
+.sm-3{display:grid;gap:14px;margin-top:22px}
+@media(min-width:820px){.sm-3{grid-template-columns:repeat(3,1fr)}}
+.sm-3 div,.sm-dor{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.sm-3 b{display:block;font-family:var(--disp);font-size:19px;margin-bottom:4px}
+.sm-3 span{color:var(--ink2);font-size:16px}
+.sm-nota{text-align:center;color:var(--mute);font-size:14px;margin:16px 0 0}
+.sm-esc{background:#EAF1FB}
+.sm-2{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.sm-2{grid-template-columns:1.25fr 1fr}}
+.sm-2 h2{font-size:clamp(28px,4.6vw,42px);margin:8px 0 12px}
+.sm-p{color:var(--ink2);font-size:18px;margin:0 0 14px}
+.sm-cortica{margin:0;background:#C99A62 radial-gradient(circle at 20% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/14px 14px;border:10px solid #8B5E34;border-radius:14px;padding:clamp(14px,3vw,28px);box-shadow:inset 0 0 30px rgba(0,0,0,.25),0 30px 60px -30px rgba(15,30,61,.5)}
+.sm-papel-m{background:#fff;padding:clamp(6px,1vw,12px);border-radius:3px;transform:rotate(-1deg);box-shadow:0 14px 30px -10px rgba(0,0,0,.45);position:relative}
+.sm-papel-m:before{content:"";position:absolute;top:-7px;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8ab6ff,#2563EB);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.sm-papel-m img{display:block;width:100%;height:auto}
+.sm-lista{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sm-lista li{display:flex;gap:10px;align-items:flex-start;font-size:17px}
+.sm-lista svg{width:22px;height:22px;flex:none;color:var(--ok);margin-top:2px}
+.sm-nav{margin:0 auto;max-width:1060px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(15,30,61,.55),0 0 0 1px var(--line)}
+.sm-nav-b{height:34px;background:#EEF2F8;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line)}
+.sm-nav-b i{width:11px;height:11px;border-radius:50%;background:#CBD5E4}
+.sm-nav img{display:block;width:100%;height:auto}
+.sm-dores{display:grid;gap:14px}
+@media(min-width:700px){.sm-dores{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.sm-dores{grid-template-columns:repeat(3,1fr)}}
+.sm-dor small{display:inline-block;font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:#EAF1FF;border-radius:999px;padding:3px 10px}
+.sm-dor h3{font-size:20px;margin:10px 0 6px}
+.sm-dor p{margin:0;color:var(--ink2);font-size:16px}
+.sm-fones{display:grid;gap:30px;justify-content:center}
+@media(min-width:820px){.sm-fones{grid-template-columns:repeat(2,minmax(0,360px));gap:50px}}
+.sm-fones figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.sm-fones .sm-fone{background:#0b0f1c}
+.sm-fones figcaption{margin-top:16px;color:var(--ink2);font-size:16px;text-align:center;max-width:340px}
+.sm-fones figcaption b{display:block;color:var(--ink);font-family:var(--disp);font-size:20px;margin-bottom:4px}
+.sm-vid{padding:64px 0}
+.sm-final .sm-2{grid-template-columns:1fr}
+@media(min-width:900px){.sm-final .sm-2{grid-template-columns:1fr 1fr}}
+.sm-final h2{color:inherit}
+@media(max-width:899px){.sm-hero .hgrid>div:first-child{order:1}.sm-hv{order:2;margin-top:26px}}
+.sm-arrasta{display:none;text-align:center;color:var(--mute);font-size:14px;margin:10px 0 0}
+@media(max-width:700px){.sm-arrasta{display:block}}
+@media(max-width:899px){.sm-hv{margin-bottom:34px}}
+/* topo v2 */
+.sm-htxt{max-width:860px;margin:0 auto;text-align:center}
+.sm-htxt .selo,.sm-htxt .pre{margin-left:auto;margin-right:auto}
+.sm-htxt .pre{display:block}
+.sm-htxt h1{margin-left:auto;margin-right:auto}
+.sm-htxt .acts,.sm-htxt .oks{justify-content:center}
+.sm-palco{position:relative;max-width:1080px;margin:44px auto 0;aspect-ratio:16/9.4}
+.sm-palco figure{margin:0;position:absolute}
+.sm-pfolha{left:0;top:9%;width:44%;background:#fff;padding:.8%;border-radius:3px;transform:rotate(-4deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.sm-pfolha img{display:block;width:100%;height:auto}
+.sm-note{left:13%;top:0;width:74%}
+.sm-note-tela{background:#0b0f1c;border-radius:14px 14px 0 0;padding:1.6% 1.6% 1.2%;box-shadow:0 0 0 2px #2a3347 inset,0 40px 80px -30px rgba(0,0,0,.7)}
+.sm-note-tela img{display:block;width:100%;height:auto;border-radius:4px}
+.sm-note-base{height:0;border-top:14px solid #c9cfd9;border-left:4% solid transparent;border-right:4% solid transparent;margin:0 -5%;position:relative}
+.sm-note-base:after{content:"";position:absolute;left:50%;top:-14px;width:16%;margin-left:-8%;height:6px;background:#aab2bf;border-radius:0 0 8px 8px}
+.sm-note-base{border-left-width:42px;border-right-width:42px;border-radius:0 0 12px 12px}
+.sm-pfone{right:0;bottom:0;width:20%}
+.sm-pfone .sm-fone{width:100%;border-radius:26px;padding:6px}
+.sm-pfone .sm-fone img{border-radius:20px}
+.sm-selo85{position:absolute;left:3%;bottom:2%;background:var(--yel);color:#0b0b0b;border-radius:16px;padding:10px 16px;font-size:14px;line-height:1.25;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);text-align:left}
+.sm-selo85 b{display:block;font-family:var(--disp);font-size:22px}
+@media(max-width:700px){.sm-palco{aspect-ratio:16/12;margin-top:30px}.sm-note{left:4%;width:86%}.sm-pfone{width:27%}.sm-pfolha{width:52%;top:30%}.sm-selo85{font-size:11.5px;padding:7px 10px}.sm-selo85 b{font-size:16px}.sm-note-base{border-top-width:9px;border-left-width:20px;border-right-width:20px}}
+.sm-foto-l{margin:0 auto 22px;max-width:1060px;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,30,61,.5)}
+.sm-foto-l img,.sm-foto img{display:block;width:100%;height:auto}
+.sm-foto{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,30,61,.5)}
+.sm-ver{text-align:center;font-weight:700;margin:0 0 10px}
+.sm-fotos4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 22px}
+@media(min-width:900px){.sm-fotos4{grid-template-columns:repeat(4,1fr)}}
+.sm-fotos4 figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5}
+.sm-fotos4 img{width:100%;height:100%;object-fit:cover;display:block}
+.sm-fotos4 figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+@media(min-width:1000px){.sm-fones{grid-template-columns:1.15fr repeat(2,minmax(0,300px));align-items:start;gap:34px}}
+.sm-fg img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px -30px rgba(15,30,61,.5)}
+.sm-htxt .sub{margin-left:auto;margin-right:auto}
+@media(min-width:1040px){
+ .sm-hero .box{max-width:1320px}
+ .sm-hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:28px;align-items:center}
+ .sm-htxt{text-align:left;margin:0}
+ .sm-htxt .selo,.sm-htxt .pre,.sm-htxt h1,.sm-htxt .sub{margin-left:0}
+ .sm-htxt h1{font-size:clamp(34px,3.4vw,50px)}
+ .sm-htxt .acts,.sm-htxt .oks{justify-content:flex-start}
+ .sm-palco{margin:0;aspect-ratio:16/11}
+ .sm-hero{padding-bottom:50px}
+ .sm-hero .nav{margin-bottom:18px}
+}
+@media(max-width:1039px){
+ .sm-hgrid{display:flex;flex-direction:column;align-items:center;text-align:center}
+ .sm-htxt{display:contents}
+ .sm-htxt .selo{order:1}.sm-htxt .pre{order:2}.sm-htxt h1{order:3}
+ .sm-palco{order:4;width:100%;margin:22px auto 26px}
+ .sm-htxt .sub{order:5}.sm-htxt .acts{order:6}.sm-htxt .oks{order:7}
+}
+@media(max-width:1039px){.sm-htxt .sub{text-align:center;margin-left:auto;margin-right:auto}}
+/* IA */
+.sm-ia{background:linear-gradient(170deg,#16295A,#0F1E3D 55%,#0B1730);color:#fff;padding:64px 0}
+.sm-ia .sec-h{max-width:820px}.sm-ia .sec-h h2{color:#fff}.sm-ia .sec-h p{color:#C8D7F5}
+.sm-ia-g{display:grid;gap:30px;align-items:start}
+@media(min-width:960px){.sm-ia-g{grid-template-columns:1.05fr 1fr;gap:44px}}
+.sm-chat{background:#F4F7FC;color:var(--ink);border-radius:24px;padding:16px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:10px}
+.sm-chat-top{display:flex;align-items:center;gap:10px;padding:4px 4px 10px;border-bottom:1px solid var(--line);font-size:16px}
+.sm-ia-ic{width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px}
+.sm-msg{max-width:92%;padding:12px 14px;border-radius:18px;font-size:15px;line-height:1.45}
+.sm-msg.eu{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.sm-msg.ia{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.sm-prev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 8px}
+.sm-prev small{display:block;font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.sm-prev span{display:block;font-size:13.5px;background:#EEF3FB;border-radius:8px;padding:3px 8px;margin:3px 0}
+.sm-aviso{margin:0;font-size:13.5px;color:var(--ok);background:var(--okBg);border-radius:10px;padding:7px 10px}
+.sm-ia-bts{display:flex;gap:8px;margin-top:10px}.sm-ia-bts span{font-weight:700;font-size:14px;border-radius:10px;padding:7px 14px}
+.sm-ia-bts .b1{background:var(--blue);color:#fff}.sm-ia-bts .b2{border:1.5px solid var(--line)}
+.sm-dig{display:flex;gap:5px;padding:14px 16px}.sm-dig i{width:8px;height:8px;border-radius:50%;background:#9AA8C2;animation:smd 1.2s infinite}.sm-dig i:nth-child(2){animation-delay:.2s}.sm-dig i:nth-child(3){animation-delay:.4s}
+@keyframes smd{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.sm-ia-passos{display:grid;gap:12px}
+.sm-pas{display:flex;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 18px}
+.sm-pas>b{flex:none;width:36px;height:36px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-family:var(--disp);font-size:18px}
+.sm-pas h3{font-size:19px;margin:2px 0 4px;color:#fff}.sm-pas p{margin:0;color:#C8D7F5;font-size:15.5px}
+.sm-pas-y{border-color:rgba(255,210,31,.5);background:rgba(255,210,31,.08)}.sm-pas-y>b{background:var(--yel)}
+@media(max-width:600px){.sm-prev{grid-template-columns:1fr}}
+.sm-ia{background:#EAF1FB;color:var(--ink)}
+.sm-ia .sec-h h2{color:var(--ink)}.sm-ia .sec-h p{color:var(--ink2)}
+.sm-chat{background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(15,30,61,.45)}
+.sm-msg.ia{background:#F4F7FC}
+.sm-pas{background:#fff;border-color:var(--line)}
+.sm-pas>b{background:var(--navy);color:#fff}
+.sm-pas h3{color:var(--ink)}.sm-pas p{color:var(--ink2)}
+.sm-pas-y{background:#FFF8D6;border-color:#F2D46B}.sm-pas-y>b{background:var(--yel);color:#0b0b0b}
+</style>
+</head>
+<body>
+<div class="prazo" role="note"><div class="box"><span id="pzTxt">A escala 5×2 vira regra em <b>16/12</b>.</span><span class="cd" id="pzCd">…</span><span id="pzPreco" hidden></span><a href="#oferta">Ver oferta</a></div></div>
+
+<section class="hero sm-hero">
+  <div class="box">
+    <div class="nav"><a class="logo" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2563EB"/><g transform="translate(2 4) scale(.9)"><path d="M70.5 29.5A29 29 0 1 0 47 79.5" fill="none" stroke="#fff" stroke-width="16"/><path d="M39 63.5 55.5 78 88 45.5" fill="none" stroke="#0F1E3D" stroke-width="15"/></g></svg>Escala Certa</a><a class="ent" href="#faq">Dúvidas</a></div>
+    <div class="sm-hgrid"><div class="sm-htxt">
+      <span class="selo">⏳ <span id="hSelo">A regra nova começa em 16/12/2026</span></span>
+      <span class="pre">Para dono e gerente de supermercado</span>
+      <h1>A escala 5x2 do seu supermercado, <em>setor por setor, pronta para imprimir.</em></h1>
+      <p class="sub">Caixa, açougue, padaria, hortifrúti e mercearia numa escala só, no computador e no celular. O app dá 2 folgas para cada um, reveza o domingo, confere a regra de 16/12 e imprime a folha de cada setor para o mural.</p>
+      <div class="acts">
+        <button class="btn yel" type="button" data-ck data-plano="e_app">Quero a escala do mercado · R$ 157</button>
+        <a class="btn lin" href="#setores">Ver a escala impressa</a>
+      </div>
+      <div class="oks">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pagamento único, sem mensalidade</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Garantia de 7 dias</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>IA configura a loja para você</span>
+      </div>
+    </div>
+    <div class="sm-palco" aria-label="O Escala Certa no notebook, no celular e a escala impressa de um supermercado com 85 pessoas">
+      <figure class="sm-pfolha"><img src="/sm/imp-loja.webp" alt="Escala do mês impressa de um supermercado com 85 funcionários" width="1500" height="1043"></figure>
+      <figure class="sm-note"><div class="sm-note-tela"><img src="/sm/app-note.webp" alt="Escala da semana de um supermercado no computador" width="1600" height="1000"></div><div class="sm-note-base"></div></figure>
+      <figure class="sm-pfone"><div class="sm-fone"><img src="/sm/app-fone.webp" alt="Tela inicial do app no celular" width="560" height="1272"></div></figure>
+      <span class="sm-selo85"><b>85 pessoas</b>10 setores · escala em 1 toque</span>
+    </div></div>
+  </div>
+</section>
+
+<section class="sm-ia" id="ia">
+  <div class="box">
+    <div class="sec-h"><span class="kick">Escala Sob Medida IA · plano Completo</span><h2>Pare de quebrar a cabeça com a escala. Conte como a loja funciona e a IA configura tudo.</h2><p>Você escreve do seu jeito, como mandaria no WhatsApp para o seu gerente. A IA cria os setores, os turnos e quantas pessoas cada horário precisa. Você cola os nomes da equipe e o app monta a escala em 1 toque.</p></div>
+    <div class="sm-ia-g">
+      <div class="sm-chat" aria-label="Exemplo de conversa com a Escala Sob Medida IA">
+        <div class="sm-chat-top"><span class="sm-ia-ic">✦</span><b>Escala Sob Medida IA</b></div>
+        <div class="sm-msg eu">Supermercado com 85 funcionários. Abre de segunda a sábado das 6h às 22h e domingo das 7h às 13h. São 18 no caixa, 8 no açougue, 9 na padaria, 8 no hortifrúti, 10 na mercearia e 4 seguranças na 12x36. No sábado preciso de todo mundo no caixa. Padaria entra às 6h. Almoço de 1 hora.</div>
+        <div class="sm-msg ia"><b>Pronto. Confira antes de aplicar:</b>
+          <div class="sm-prev">
+            <div><small>Setores</small><span>Frente de caixa · 18</span><span>Açougue · 8</span><span>Padaria · 9</span><span>Hortifrúti · 8</span><span>Mercearia · 10</span><span>Segurança · 4</span></div>
+            <div><small>Turnos</small><span>Abertura 06:00–15:00</span><span>Intermediário 10:00–19:00</span><span>Fechamento 13:00–22:00</span><span>Domingo 07:00–13:00</span><span>Vigia 12x36</span></div>
+          </div>
+          <p class="sm-aviso">Sábado com mais gente no caixa. Folgas da semana distribuídas para não cair no sábado.</p>
+          <div class="sm-ia-bts"><span class="b1">Aplicar</span><span class="b2">Ajustar</span></div>
+        </div>
+        <div class="sm-msg eu">No domingo o açougue fica até as 14h para a limpeza.</div>
+        <div class="sm-msg ia sm-dig"><i></i><i></i><i></i></div>
+      </div>
+      <div class="sm-ia-passos">
+        <div class="sm-pas"><b>1</b><div><h3>Conte como a loja funciona</h3><p>Horários, setores, quantas pessoas em cada um e as regras da casa. Pode escrever ou falar pelo microfone do teclado do celular.</p></div></div>
+        <div class="sm-pas"><b>2</b><div><h3>Confira e aplique</h3><p>A IA mostra a proposta antes. Ver é grátis, e você pode pedir ajustes na conversa. A primeira montagem já vem no plano Completo.</p></div></div>
+        <div class="sm-pas"><b>3</b><div><h3>Cole os nomes e toque em Montar</h3><p>Cole a lista da equipe do WhatsApp, do caderno ou da planilha. O app monta a semana com 2 folgas para cada um, conferindo a regra.</p></div></div>
+        <div class="sm-pas sm-pas-y"><b>↻</b><div><h3>Mudou alguma coisa? Conte de novo</h3><p>Abriu um setor, mudou o horário do domingo, contratou temporário para dezembro? Conte para a IA e ela refaz a configuração. Se não gostar, volta para a configuração de antes. Cada nova configuração aplicada usa créditos.</p></div></div>
+        <div class="acts" style="margin-top:6px"><button class="btn yel" type="button" data-ck data-plano="e_app">Quero a IA montando a minha escala · R$ 157</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sm-regra">
+  <div class="box">
+    <p class="sm-regra-t">O que muda no supermercado em 16/12</p>
+    <div class="sm-nums">
+      <div><b>42h</b><span>no máximo por semana</span></div>
+      <div><b>2 folgas</b><span>por semana para cada pessoa</span></div>
+      <div><b>1 domingo</b><span>de folga pelo menos a cada 3 semanas</span></div>
+      <div><b>11h</b><span>de descanso entre um dia e outro</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="setores">
+  <div class="box">
+    <div class="sec-h"><span class="kick">Escala por setor</span><h2>Cada setor recebe a sua folha</h2><p>Você cadastra a equipe uma vez. O app monta a semana da loja inteira e separa a escala de cada setor para imprimir ou mandar no WhatsApp.</p></div>
+    <figure class="sm-foto-l"><img src="/sm/foto-mural.webp" alt="Mural da copa de um supermercado com as escalas da frente de caixa, da padaria e da mercearia impressas" width="1500" height="1000" loading="lazy"></figure>
+    <p class="sm-ver">Veja a folha de cada setor de perto:</p>
+    <div class="sm-tabs" role="tablist">
+      <button type="button" class="on" data-st="caixa" role="tab">Frente de caixa</button>
+      <button type="button" data-st="acougue" role="tab">Açougue</button>
+      <button type="button" data-st="padaria" role="tab">Padaria</button>
+      <button type="button" data-st="hortifruti" role="tab">Hortifrúti</button>
+      <button type="button" data-st="mercearia" role="tab">Mercearia</button>
+      <button type="button" data-st="frios" role="tab">Frios</button>
+    </div>
+    <div class="sm-mural">
+      <figure class="sm-papel on" data-st="caixa"><img src="/sm/setor-caixa.webp" alt="Escala da semana impressa: frente de caixa"></figure>
+      <figure class="sm-papel" data-st="acougue"><img src="/sm/setor-acougue.webp" alt="Escala da semana impressa: açougue"></figure>
+      <figure class="sm-papel" data-st="padaria"><img src="/sm/setor-padaria.webp" alt="Escala da semana impressa: padaria"></figure>
+      <figure class="sm-papel" data-st="hortifruti"><img src="/sm/setor-hortifruti.webp" alt="Escala da semana impressa: hortifrúti"></figure>
+      <figure class="sm-papel" data-st="mercearia"><img src="/sm/setor-mercearia.webp" alt="Escala da semana impressa: mercearia"></figure>
+      <figure class="sm-papel" data-st="frios"><img src="/sm/setor-frios.webp" alt="Escala da semana impressa: frios e laticínios"></figure>
+    </div>
+    <p class="sm-arrasta">Arraste a folha para o lado para ver a semana inteira</p>
+    <div class="sm-3">
+      <div><b>Turno, horário e intervalo</b><span>Cada pessoa vê o dia inteiro: abertura, intermediário ou fechamento, a hora de entrar e a do intervalo.</span></div>
+      <div><b>Horas da semana</b><span>A coluna de horas mostra que ninguém passou do limite.</span></div>
+      <div><b>Ciente, com assinatura</b><span>Uma coluna para cada um assinar que viu a escala. Ninguém diz que não sabia.</span></div>
+    </div>
+    <p class="sm-nota">Escalas montadas pelo app para um supermercado de exemplo com 85 pessoas. Nomes fictícios.</p>
+  </div>
+</section>
+
+<section class="sec sm-esc" id="impressa">
+  <div class="box sm-2">
+    <figure class="sm-foto"><img src="/sm/foto-impressora.webp" alt="Escala do mês saindo da impressora no escritório do supermercado" width="1000" height="1000" loading="lazy"></figure>
+    <div>
+      <span class="kick">Para o mural</span>
+      <h2>O mês inteiro numa folha só</h2>
+      <p class="sm-p">A folha que vai para a parede da copa. Cada funcionário acha o próprio nome e vê o mês inteiro de uma vez.</p>
+      <ul class="sm-lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Uma cor para cada turno: abertura, intermediário, fechamento, domingo e vigia</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>F de folga, Fé de férias, At de atestado e Ft de falta</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Domingos e feriados marcados no topo</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Cabe numa folha A4 deitada, ou em mais páginas com o cabeçalho repetido</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Também sai em planilha, para abrir no Excel</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="box"><figure class="sm-cortica" style="margin-top:34px"><div class="sm-papel-m"><img src="/sm/imp-mes-caixa.webp" alt="Escala de janeiro impressa da frente de caixa, uma cor para cada turno" width="1600" height="588" loading="lazy"></div></figure></div>
+</section>
+
+<section class="sec" style="background:#fff" id="tela">
+  <div class="box">
+    <div class="sec-h"><span class="kick">No celular e no computador</span><h2>A semana da loja inteira numa tela</h2><p>Quem trabalha em cada turno, o intervalo de cada um e as horas da semana. Os selos mostram na hora se está tudo dentro da regra.</p></div>
+    <figure class="sm-nav"><div class="sm-nav-b"><i></i><i></i><i></i></div><img src="/sm/app-note.webp" alt="Tela da escala da semana no computador, de um supermercado com 85 funcionários, turnos, intervalos e horas" width="1600" height="1000" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec" id="dono">
+  <div class="box">
+    <div class="sec-h"><span class="kick">Feito para mercado</span><h2>O que tira o sono do dono de supermercado, resolvido</h2><p>Cada problema do dia a dia da loja tem uma resposta no app.</p></div>
+    <div class="sm-fotos4">
+      <figure><img src="/sm/foto-caixa.webp" alt="Frente de caixa lotada num sábado" loading="lazy"><figcaption>Sábado na frente de caixa</figcaption></figure>
+      <figure><img src="/sm/foto-acougue.webp" alt="Açougueiro se preparando antes de abrir" loading="lazy"><figcaption>Açougue antes de abrir</figcaption></figure>
+      <figure><img src="/sm/foto-padaria.webp" alt="Padeira tirando pães do forno" loading="lazy"><figcaption>Padaria às 5h40</figcaption></figure>
+      <figure><img src="/sm/foto-hortifruti.webp" alt="Repositor arrumando tomates no hortifrúti" loading="lazy"><figcaption>Hortifrúti de manhã</figcaption></figure>
+    </div>
+    <div class="sm-dores">
+      <div class="sm-dor"><small>Frente de caixa</small><h3>Sábado e véspera de feriado pedem todos os caixas</h3><p>Você diz quantas pessoas precisa em cada turno de cada dia. O app distribui as folgas pela semana e mostra se algum turno ficou curto antes de publicar.</p></div><div class="sm-dor"><small>Açougue e padaria</small><h3>Quem fechou às 22h não abre às 6h</h3><p>O app confere as 11 horas de descanso entre um dia e outro de cada pessoa e avisa de quem é o problema e onde tocar.</p></div><div class="sm-dor"><small>Função obrigatória</small><h3>Turno sem açougueiro não fecha</h3><p>No Completo, você marca a função que não pode faltar no turno, e o app só fecha a escala com ela coberta.</p></div><div class="sm-dor"><small>Domingo</small><h3>Domingo revezado sem briga</h3><p>No comércio, cada um folga num domingo pelo menos 1 vez a cada 3 semanas. O app reveza e divide os domingos por igual.</p></div><div class="sm-dor"><small>Segurança</small><h3>Vigia na 12x36</h3><p>Plantões 12x36, 12x60, 24x48 e 24x72 ficam na mesma escala, no plano Completo.</p></div><div class="sm-dor"><small>Menor de idade</small><h3>Empacotador e jovem aprendiz</h3><p>Menor de idade não é escalado entre 22h e 5h. O app confere essa regra junto com as outras.</p></div><div class="sm-dor"><small>Custo</small><h3>Quanto a escala custa antes de fechar</h3><p>O app mostra em reais o custo extra estimado de hora extra, adicional noturno e feriado.</p></div><div class="sm-dor"><small>Férias e atestados</small><h3>Férias de janeiro e feriado da cidade</h3><p>Marque férias e atestados e cadastre os feriados da cidade. A escala se ajusta e mostra quem cobre.</p></div><div class="sm-dor"><small>Equipe</small><h3>“Ninguém me avisou”</h3><p>No Completo, cada funcionário tem um link para ver a escala e confirmar que viu, com dia e hora registrados. A escala também vai pronta para o grupo do WhatsApp.</p></div><div class="sm-dor"><small>Contador</small><h3>O fechamento do mês</h3><p>No Completo, o relatório do mês traz horas, extras, noturno, feriados, faltas e atestados de cada pessoa, em planilha ou para imprimir.</p></div><div class="sm-dor"><small>RH</small><h3>Passar a escala para o RH ou o encarregado</h3><p>Passe a loja para a conta Google do RH. O link só abre com o e-mail dele, vale 48 horas e funciona uma vez.</p></div><div class="sm-dor"><small>Loja grande</small><h3>80 pessoas para cadastrar</h3><p>No Completo, a Escala Sob Medida IA configura setores, turnos e equipe. A primeira montagem já vem incluída. Tem uma segunda loja? Ela sai por + R$ 37 no pagamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sm-esc" id="falta">
+  <div class="box">
+    <div class="sec-h"><span class="kick">No dia a dia</span><h2>Faltou alguém às 6h? Resolve antes de abrir a loja</h2><p>Toque em “Alguém faltou?”, escolha a pessoa e o app mostra quem pode cobrir. Os melhores primeiro, com o motivo de quem não pode.</p></div>
+    <div class="sm-fones">
+      <figure class="sm-fg"><img src="/sm/foto-gerente.webp" alt="Gerente de supermercado mostrando o app no celular na frente de caixa" loading="lazy"><figcaption><b>No celular, na loja</b>O gerente resolve a falta de pé, na frente de caixa, antes de a loja abrir.</figcaption></figure>
+      <figure><div class="sm-fone"><img src="/sm/app-falta.webp" alt="Tela Quem cobre: três operadoras podem cobrir sem custo, trocando a folga para segunda" width="600" height="1347" loading="lazy"></div><figcaption><b>Quem cobre, sem custo</b>A folga passa para o dia em que sobra gente. Quem passaria das horas ou ficaria sem as 11 horas de descanso aparece bloqueado, com o motivo.</figcaption></figure>
+      <figure><div class="sm-fone"><img src="/sm/app-dia.webp" alt="Tela do dia com a linha do tempo de quem trabalha em cada horário e o aviso sem buraco no dia" width="600" height="1186" loading="lazy"></div><figcaption><b>O dia hora a hora</b>Quem está trabalhando em cada horário. Os intervalos são distribuídos para a loja nunca ficar vazia nem alguém ficar sozinho.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="hero sm-vid">
+  <div class="box">
+    <div class="hgrid">
+      <div>
+        <span class="kick" style="color:var(--yel)">Veja funcionando</span>
+        <h2 style="font-size:clamp(28px,4.6vw,42px);margin:10px 0 14px">3 minutos: a escala do seu mercado, setor por setor, na regra nova</h2>
+        <p class="sub">Caixa, açougue, padaria e hortifrúti com folgas, domingos e faltas resolvidos. Depois, faça o teste grátis com os números do seu mercado.</p>
+        <div class="acts"><a class="btn yel" href="#teste10">Fazer o teste grátis</a></div>
+      </div>
+      <div class="vsl" id="vsl"><div class="vf"><video id="vslV" preload="none" playsinline poster="/sm/vsl-capa.webp" src="/sm/vsl-mercado.mp4"></video><button class="vp" type="button" id="vslP" aria-label="Assistir o vídeo de 3 minutos"><span class="vt">16/12: a 6×1 acaba<br><em>na semana mais cheia do ano.</em></span><span class="vb">▶</span><span class="vd">Assista · 3 min</span></button></div><p class="vcap">Veja o app montando a escala de um supermercado, setor por setor</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="teste10">
+  <div class="box">
+    <div class="sec-h"><span class="kick">Teste grátis · 20 segundos</span><h2>Sua equipe dá conta da 5×2? Veja a escala e o custo</h2><p>Coloque os números da sua loja. Você vê quantas pessoas faltam, uma prévia da escala da semana e quanto custaria tapar o buraco com hora extra.</p></div>
+    <div class="dg dg2" id="dg">
+      <div class="dg-f">
+        <label>Equipe hoje<div class="st"><button type="button" data-s="n" data-d="-1" aria-label="Menos uma pessoa">−</button><output id="dgN">5</output><button type="button" data-s="n" data-d="1" aria-label="Mais uma pessoa">+</button></div></label>
+        <label>Trabalham por dia<div class="st"><button type="button" data-s="p" data-d="-1" aria-label="Menos uma pessoa por dia">−</button><output id="dgP">5</output><button type="button" data-s="p" data-d="1" aria-label="Mais uma pessoa por dia">+</button></div></label>
+        <div class="dg-d"><span>Dias abertos na semana</span><div class="ch" role="group" aria-label="Dias abertos na semana"><button type="button" data-dias="5">Seg a sex</button><button type="button" data-dias="6" class="on">Seg a sáb</button><button type="button" data-dias="7">Todos os dias</button></div></div>
+        <label class="dg-sal">Salário médio da equipe<div class="sal"><span>R$</span><input id="dgSal" type="number" inputmode="numeric" min="1000" max="20000" step="50" value="1900"></div></label>
+      </div>
+      <div class="dg-r" id="dgR" aria-live="polite"></div>
+      <div class="dg-prev" id="dgPrev"></div>
+      <div class="dg-custo" id="dgCusto"></div>
+      <button class="btn yel" type="button" id="dgCta" data-ck data-plano="e_essencial">Montar essa escala com a minha equipe<small>R$ 97, pagamento único</small></button>
+      <small class="n">Prévia simples de 1 semana, com turnos de até 8 horas. No app a escala sai com os nomes, os horários, os intervalos, os domingos revezados e as 11 regras conferidas.</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec demo" id="teste">
+  <div class="box" style="text-align:center">
+    <div class="sec-h"><span class="kick">Teste o app agora, grátis</span><h2>Não precisa acreditar em mim: mexa no app antes de pagar</h2><p>Um supermercado de exemplo com 85 pessoas em 10 setores. Veja a escala da semana, toque em “Alguém faltou?”, imprima e veja o link do funcionário.</p></div>
+    <div class="troca" role="group" aria-label="Ver como"><button class="on" data-v="pc" aria-pressed="true">No computador</button><button data-v="cel" aria-pressed="false">No celular</button></div>
+    <div class="janela" id="janela"><div class="barra"><i></i><i></i><i></i><span>Escala Certa · Supermercado Bairro Novo</span></div><iframe id="ifDemo" title="Demonstração do Escala Certa" loading="lazy" data-src="/sm/demo-mercado.html"></iframe></div>
+    <div class="depois"><p>Gostou? Use com a sua equipe hoje e chegue em 16/12 com a escala pronta.</p><button class="btn yel" type="button" data-ck data-plano="e_app">Quero a escala do mercado · R$ 157</button></div>
+  </div>
+</section>
+
+<section class="sec oferta" id="oferta">
+  <div class="box">
+    <div class="sec-h"><span class="kick" id="ofKick">Dois planos</span><h2>Menos do que dois domingos errados</h2><p id="ofSub">Um único domingo trabalhado sem folga no lugar custa uns R$ 63 a mais por pessoa. O Escala Certa custa R$ 97, uma vez, e continua servindo em todas as semanas de 2027.</p></div>
+    <div class="cron" id="cron" hidden><b id="cD"></b><b id="cH"></b><b id="cM"></b><b id="cS"></b></div>
+    <div class="planos">
+      <div class="pl">
+        <h3>Essencial</h3><p class="p0">O app para equipes de até 15 pessoas</p>
+        <div class="preco"><b>R$ 97</b></div>
+        <ul style="margin-top:12px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Escala 5x2 em 1 toque</b> para até 15 pessoas: folgas, domingos, feriados, faltas, férias e atestados</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Escala no WhatsApp, impressão colorida, planilha e diagnóstico 5x2</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Passo a passo guiado e tutoriais</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Regra de 2027 incluída</span></li>
+        </ul>
+        <button class="btn yel" type="button" data-ck data-plano="e_essencial">Quero o Essencial · R$ 97</button>
+        <p class="uma">Pagamento único. Se a equipe crescer, passe para o Completo no app pagando só a diferença, R$ 60.</p>
+      </div>
+      <div class="pl pl-tudo">
+        <div class="fitas"><span class="fita f-mais">O mais escolhido</span><span class="fita">Tudo liberado</span></div>
+        <h3>Completo</h3><p class="p0">Para equipe maior, plantão ou quem quer os 2 kits</p>
+        <div class="preco"><b class="vC">R$ 157</b><s id="plDe" hidden></s></div>
+        <span class="dps" id="plDps" hidden></span>
+        <ul><li class="todo"><span><b>Tudo do Essencial, mais:</b></span></li><li class="ia"><span class="ia-ic" aria-hidden="true">✨</span><span><b>Agente de IA monta a sua 1ª escala</b> <em class="ia-novo">NOVO</em><br>Você conta como a loja funciona e a Escala Sob Medida IA configura setores, turnos e equipe. A primeira montagem já vem incluída.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sem limite</b> de pessoas</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Plantões</b> 12x36, 12x60, 24x48 e 24x72</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Link de cada funcionário</b>, com pedido de troca de folga</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Função obrigatória no turno</b> e Quem cobre quem</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Quanto custa cada caminho</b> e Cobertura hora a hora</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Relatório do mês</b> para o contador</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Kit de implantação</b> da 5x2</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Kit Contratação temporária</b> de dezembro (sozinho custa R$ 27)</span></li></ul>
+        <p class="soma" id="plSoma" hidden></p>
+        <button class="btn pri" type="button" data-ck data-plano="e_app">Quero o Completo · <span class="vC">R$ 157</span></button>
+        <p class="uma">Pagamento único. Pix, cartão ou boleto.</p>
+      </div>
+    </div>
+    <div class="plcmp"><table><thead><tr><th></th><th>Essencial</th><th class="c">Completo</th></tr></thead><tbody><tr><td>Pessoas na equipe</td><td>até 15</td><td class="c">sem limite</td></tr><tr class="ia-row"><td>✨ Agente de IA monta a 1ª escala <em class="ia-novo">NOVO</em></td><td class="n">—</td><td class="c">✓ incluído</td></tr><tr><td>Escala 5x2 em 1 toque, faltas, férias e feriados</td><td>✓</td><td class="c">✓</td></tr><tr><td>Escala no WhatsApp, impressão e planilha</td><td>✓</td><td class="c">✓</td></tr><tr><td>Passo a passo guiado e tutoriais</td><td>✓</td><td class="c">✓</td></tr><tr><td>Regra de 2027 (40 horas) incluída</td><td>✓</td><td class="c">✓</td></tr><tr><td>Plantões 12x36, 12x60, 24x48 e 24x72</td><td class="n">—</td><td class="c">✓</td></tr><tr><td>Link de cada funcionário e pedido de troca</td><td class="n">—</td><td class="c">✓</td></tr><tr><td>Função obrigatória no turno e Quem cobre quem</td><td class="n">—</td><td class="c">✓</td></tr><tr><td>Quanto custa cada caminho e Cobertura hora a hora</td><td class="n">—</td><td class="c">✓</td></tr><tr><td>Relatório do mês para o contador</td><td class="n">—</td><td class="c">✓</td></tr><tr><td>Kit de implantação da 5×2</td><td class="n">—</td><td class="c">✓</td></tr><tr><td>Kit Contratação temporária de dezembro</td><td class="n">+ R$ 27</td><td class="c">✓ incluído</td></tr><tr class="t"><td>Pagamento único</td><td>R$ 97</td><td class="c"><span class="vC">R$ 157</span></td></tr></tbody></table></div>
+    <div class="garantia"><div class="sl">7<small>DIAS</small></div><div><b>Garantia de 7 dias</b><span>Use o Escala Certa com a sua equipe. Se não servir para a sua loja, peça o reembolso em até 7 dias e devolvemos 100% do valor.</span></div></div>
+    <p class="pagam">Acesso no seu e-mail assim que o pagamento é confirmado. Pix e cartão confirmam na hora.</p>
+  </div>
+</section>
+
+<section class="sec sobre" id="sobre">
+  <div class="box sgrid">
+    <div class="sfoto"><img src="https://escalacerta.agenciaiastudio.online/v2/talita.jpg" alt="Talita Fonseca, criadora do Escala Certa" width="540" height="740" loading="lazy"></div>
+    <div>
+      <span class="kick">Quem está por trás do app</span>
+      <h2>Oi, eu sou a Talita Fonseca</h2>
+      <p>Sou publicitária, designer e desenvolvedora de aplicativos. Desde 2019 crio soluções digitais para pequenas empresas: ferramentas simples, que resolvem um problema real do dia a dia e cabem no bolso de quem toca o próprio negócio.</p>
+      <p>Nesse caminho, atendi grandes empresas como Unimed, Cemig, Gerdau e Fiat, entre outras. Levo para o Escala Certa o mesmo cuidado: transformar uma tarefa complicada em telas que qualquer pessoa usa sem treinamento.</p>
+      <div class="marcas"><span>Unimed</span><span>Cemig</span><span>Gerdau</span><span>Fiat</span></div>
+      <p><b style="color:var(--ink)">O Escala Certa foi testado por empresários de diversos segmentos do varejo e segue em constante melhoria.</b> O app é atualizado a cada pedido de cliente e a cada mudança na lei. Quando o STF mudou a regra em novembro, a atualização saiu em poucos dias.</p>
+      <p class="ass">Talita Fonseca · criadora do Escala Certa</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#fff">
+  <div class="box">
+    <div class="sec-h"><span class="kick">Por dentro do app</span><h2>Tudo o que a escala da sua equipe precisa</h2></div>
+    <div class="tudo" id="tudo"></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="box">
+    <div class="sec-h"><span class="kick">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <div class="faq" id="faqL"></div>
+  </div>
+</section>
+
+<section class="final sm-final">
+  <div class="box sm-2">
+    <figure class="sm-foto"><img src="/sm/foto-escritorio.webp" alt="Dona de supermercado sorrindo no escritório com a escala impressa na mesa" width="1400" height="788" loading="lazy"></figure>
+    <div>
+      <h2>16/12 chega para todo supermercado. A diferença é a escala estar no mural ou ainda no caderno.</h2>
+      <p>Monte a semana em 1 toque, imprima a folha de cada setor e mande a escala para a equipe hoje.</p>
+      <button class="btn yel" type="button" data-ck data-plano="e_app">Quero a escala do mercado · R$ 157</button>
+    </div>
+  </div>
+</section>
+
+<footer><div class="box">
+  <div class="fg">
+    <div><a class="logo" href="#" style="font-size:19px"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2563EB"/><g transform="translate(2 4) scale(.9)"><path d="M70.5 29.5A29 29 0 1 0 47 79.5" fill="none" stroke="#fff" stroke-width="16"/><path d="M39 63.5 55.5 78 88 45.5" fill="none" stroke="#0F1E3D" stroke-width="15"/></g></svg>Escala Certa</a><p style="margin:12px 0 0;max-width:340px">A escala da sua equipe pronta em 1 toque, já dentro da regra 5×2.</p></div>
+    <div><h4>Atendimento</h4><a href="https://wa.me/5531998964265?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Escala%20Certa." target="_blank" rel="noopener">WhatsApp (31) 99896-4265</a><a href="mailto:suporte@agenciaiastudio.online">suporte@agenciaiastudio.online</a></div>
+    <div><h4>Página</h4><a href="#teste10">Teste de 10 segundos</a><a href="#teste">Testar o app</a><a href="#oferta">Preço</a><a href="#faq">Perguntas frequentes</a></div>
+  </div>
+  <div class="legal">Escala Certa · agenciaiastudio.online · CNPJ 20.638.734/0001-08<br>O app organiza a escala pelas regras gerais de jornada e não substitui a orientação do seu contador nem a convenção coletiva da sua categoria. Loja, pessoas e valores da demonstração são fictícios.</div>
+</div></footer>
+
+<div class="stk" id="stk"><div><small id="stkTx">pagamento único</small><b>R$ 157</b></div><button class="btn yel" type="button" data-ck data-plano="e_app">Quero a escala do mercado</button></div>
+
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ckt"><div class="ckb">
+  <button class="x" id="ckx" type="button" aria-label="Fechar">×</button>
+  <small style="color:var(--mute);font-weight:600">Pagamento seguro</small>
+  <h3 id="ckt">Seu Escala Certa</h3>
+  <div class="ck-pl" role="radiogroup" aria-label="Plano">
+    <label class="on"><input type="radio" name="ckpl" value="e_essencial" checked><span><b>Essencial</b><small>App para até 15 pessoas</small></span><em>R$ 97</em></label>
+    <label><input type="radio" name="ckpl" value="e_app"><span><b>Completo · + R$ 60</b><small>Sem limite de pessoas, plantões 12x36 e os 2 kits</small></span><em class="vC">R$ 157</em></label>
+  </div>
+  <div class="bumps">
+    <label class="bump"><input type="checkbox" name="bump" value="e_contrata"><span><b>Sim, quero o Kit Contratação temporária de dezembro <em>+ R$ 27</em></b><small>Se o teste mostrar que falta gente: qual contrato usar, anúncio de vaga pronto, entrevista de 15 minutos e checklist da admissão ao fim do contrato.</small></span></label>
+    <label class="bump"><input type="checkbox" name="bump" value="e_loja2"><span><b>Sim, tenho outra loja <em>+ R$ 37</em></b><small>Uma segunda escala, com equipe e turnos próprios, no mesmo app. Sozinha, a loja a mais custa R$ 47.</small></span></label>
+  </div>
+  <div class="res"><span id="ckres">Pagamento único</span><b id="cktot">R$ 97</b></div>
+  <form id="ckf" novalidate>
+    <label for="ck-n">Nome completo</label><input id="ck-n" name="name" autocomplete="name" required>
+    <label for="ck-e">E-mail (o acesso chega aqui)</label><input id="ck-e" name="email" type="email" autocomplete="email" required>
+    <label for="ck-p">WhatsApp com DDD</label><input id="ck-p" name="phone" inputmode="tel" autocomplete="tel" required>
+    <label for="ck-c">CPF (para emitir a cobrança)</label><input id="ck-c" name="cpf" inputmode="numeric" required>
+    <div class="err" id="ckerr" role="alert"></div>
+    <button class="btn pri" id="ckb" type="submit">Ir para o pagamento</button>
+    <p class="seguro">Pix, cartão ou boleto na próxima tela. Garantia de 7 dias.</p>
+  </form>
+</div></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+/* fotos: se ainda não estiverem publicadas, mostra a tela do app */
+$$("img[data-alt]").forEach(function(im){im.addEventListener("error",function(){if(im.dataset.alt&&im.src.indexOf(im.dataset.alt)<0){im.src=im.dataset.alt;im.removeAttribute("width");im.removeAttribute("height")}});if(im.complete&&!im.naturalWidth)im.dispatchEvent(new Event("error"))});
+
+/* preço e prazos */
+var REGRA=Date.parse("2026-12-16T03:00:00Z"),VIRADA=Date.parse("2026-12-17T03:00:00Z"),agora=Date.now(),depois=true;
+var PRECO={e_app:157,e_essencial:97},BUMP={e_contrata:27,e_loja2:37};
+function brl(v){return "R$ "+v}
+$$(".vC").forEach(function(e){e.textContent=brl(PRECO.e_app)});
+if(depois){var plS=$("#plSoma");if(plS)plS.style.display="none";$("#pzPreco").style.display="none";$("#plDe").style.display="none";$("#plDps").style.display="none";$("#cron").style.display="none";
+  $("#ofKick").textContent="Dois planos";$("#ofSub").textContent="Um único domingo trabalhado sem folga no lugar custa uns R$ 63 a mais por pessoa. O Escala Certa custa R$ 97, uma vez, e continua servindo em todas as semanas de 2027.";$("#stkTx").textContent="pagamento único"}
+function falta(ms){ms=Math.max(0,ms);return{d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60}}
+function p2(n){return String(n).padStart(2,"0")}
+function tique(){var t=Date.now(),r=falta(REGRA-t),v=falta(VIRADA-t);
+  if(t<REGRA){$("#pzCd").textContent=(r.d>1?"faltam "+r.d+" dias":r.d===1?"falta 1 dia":"falta "+p2(r.h)+"h"+p2(r.m));$("#hSelo").textContent=r.d>=1?"Faltam "+r.d+(r.d===1?" dia":" dias")+" para a regra nova":"A regra nova começa amanhã"}
+  else{$("#pzTxt").innerHTML="A escala 5×2 <b>já vale</b> desde 16/12/2026.";$("#pzCd").style.display="none";$("#hSelo").textContent="A regra nova já está valendo"}
+  if(!depois){$("#cD").textContent=v.d;$("#cH").textContent=p2(v.h);$("#cM").textContent=p2(v.m);$("#cS").textContent=p2(v.s)}}
+tique();setInterval(tique,1000);
+
+/* teste grátis: falta gente, prévia da escala e custo da hora extra */
+var s={n:5,p:5,d:6},enviado=0,DN=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+function pl(x,a,b){return x+" "+(x===1?a:b)}
+function rs(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")}
+function grade(){
+  var abertos=[];for(var i=0;i<s.d;i++)abertos.push(i);
+  var extra=Math.max(0,2-(7-s.d)),cob=DN.map(function(_,i){return i<s.d?0:null}),L=[];
+  for(var k=0;k<s.n;k++){var f={};for(var i=s.d;i<7;i++)f[i]=1;L.push(f)}
+  for(var k=0;k<s.n;k++)for(var i=0;i<s.d;i++)if(!L[k][i])cob[i]++;
+  for(var k=0;k<s.n;k++){for(var e=0;e<extra;e++){var best=-1;
+    for(var x=0;x<s.d;x++){var i=(x+k)%s.d;if(L[k][i])continue;if(best<0||cob[i]>cob[best])best=i}
+    if(best>=0){L[k][best]=1;cob[best]--}}}
+  return {L:L,cob:cob}}
+function calc(){
+  var turnos=s.p*s.d,velho=Math.max(s.p,Math.ceil(turnos/6)),novo=Math.max(s.p,Math.ceil(turnos/5));
+  var f=novo-s.n,r=$("#dgR"),cls,big;
+  if(f>0){cls="bad";big=(f===1?"Falta 1 pessoa":"Faltam "+f+" pessoas")+" para fechar a 5×2."}
+  else if(f===0){cls="warn";big="Dá conta, mas sem nenhuma folga sobrando."}
+  else{cls="ok";big="Sua equipe dá conta. Agora é girar as folgas certo."}
+  r.className="dg-r "+cls;
+  r.innerHTML='<div class="big">'+big+'</div><ul><li><span>Turnos para cobrir na semana</span><b>'+turnos+'</b></li><li><span>Na 6×1 você precisava de</span><b>'+pl(velho,"pessoa","pessoas")+'</b></li><li><span>Na 5×2 (2 folgas, até 42h)</span><b>'+pl(novo,"pessoa","pessoas")+'</b></li></ul>';
+  var g=grade(),mostra=Math.min(s.n,8),t='<div class="pv-t">Prévia da sua semana na 5×2</div><div class="pv-w"><table class="pv"><thead><tr><th></th>'+DN.map(function(d){return "<th>"+d+"</th>"}).join("")+"</tr></thead><tbody>";
+  for(var k=0;k<mostra;k++){t+='<tr><td><span class="lg">Pessoa </span><span class="sx">P</span>'+(k+1)+"</td>"+DN.map(function(_,i){return g.L[k][i]?(i<s.d?'<td class="fo"><span class="lg">Folga</span><span class="sx">F</span></td>':'<td class="fe">—</td>'):'<td class="tr">✓</td>'}).join("")+"</tr>"}
+  if(s.n>mostra)t+='<tr><td colspan="8" class="mais">+ '+(s.n-mostra)+' pessoas</td></tr>';
+  t+='<tr class="cb"><td><span class="lg">Trabalhando</span><span class="sx">Total</span></td>'+g.cob.map(function(c){return c===null?'<td class="fe"><span class="lg">fechado</span><span class="sx">—</span></td>':'<td class="'+(c<s.p?"pouco":"ok")+'">'+c+(c<s.p?"/"+s.p:"")+"</td>"}).join("")+"</tr></tbody></table></div>";
+  var bur=g.cob.filter(function(c){return c!==null&&c<s.p}).length;
+  t+='<p class="pv-k">✓ trabalha · <b>F</b> folga · — loja fechada</p><p class="pv-n">'+(bur?'<b>'+pl(bur,"dia fica","dias ficam")+' com gente a menos</b> (em vermelho). É aí que a escala antiga vira hora extra ou loja vazia.':'<b>Todos os dias cobertos</b>, com 2 folgas para cada um. No app, isso sai com os nomes da sua equipe.')+'</p>';
+  $("#dgPrev").innerHTML=t;
+  var sal=Math.max(1000,Math.min(20000,+$("#dgSal").value||1900)),falt=Math.max(0,turnos-s.n*5),hs=falt*8,mes=hs*(sal/210)*1.5*4.33,c=$("#dgCusto");
+  if(falt>0){c.className="dg-custo on";c.innerHTML='<small>Para cobrir com hora extra, todo mês</small><b>≈ '+rs(mes)+'</b><span>'+hs+' horas extras por semana, a 50% a mais, num salário de '+rs(sal)+'. O Escala Certa custa <b>R$ 97, uma vez</b>.</span><em>Estimativa simples. Na prática a hora extra tem limite de 2 horas por dia por pessoa, então nem sempre dá para cobrir só com ela. Confira com o seu contador.</em>'}
+  else{c.className="dg-custo";c.innerHTML=""}
+  $("#dgCta").innerHTML=(f>0?"Resolver minha escala com o app":"Montar essa escala com a minha equipe")+'<small>'+brl(PRECO.e_essencial)+', pagamento único</small>';
+  $("#dgN").textContent=s.n;$("#dgP").textContent=s.p}
+function mexeu(){if(enviado)return;enviado=1;try{fbq("trackCustom","Diagnostico5x2")}catch(x){}}
+$$("#dg [data-s]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.s;s[k]=Math.min(60,Math.max(1,s[k]+ +b.dataset.d));if(s.p>s.n&&k==="p")s.n=s.p;if(s.n<s.p&&k==="n")s.p=s.n;calc();mexeu()})});
+$$("#dg [data-dias]").forEach(function(b){b.addEventListener("click",function(){s.d=+b.dataset.dias;$$("#dg [data-dias]").forEach(function(x){x.classList.toggle("on",x===b)});calc();mexeu()})});
+$("#dgSal").addEventListener("input",function(){calc();mexeu()});
+calc();
+
+/* o que o app faz */
+var IC={cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',alerta:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',din:'<path d="M12 2v20M17 6.5c-1-1.5-3-2-5-2-2.5 0-4.5 1.2-4.5 3.4 0 4.6 10 2.4 10 7 0 2.2-2 3.6-5 3.6-2.4 0-4.4-.8-5.5-2.5"/>',fer:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',fone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',diag:'<path d="M4 20V11M10 20V5M16 20v-7M21.5 20h-19"/>',zap:'<path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/>',bal:'<path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/>',loja:'<path d="M3 9.5 5 4h14l2 5.5"/><path d="M4 9.5V20h16V9.5M3 9.5h18"/>',nuvem:'<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18z"/>'};
+var TUDO=[["cal","Pronta em 4 perguntas","O app preenche tudo e monta a semana ou o mês"],["bal","Regra conferida","42h, 2 folgas, 11h de descanso e domingo"],["alerta","Alguém faltou?","Quem cobre sem custo e a mensagem pronta"],["din","Custo extra em reais","Hora extra, adicional noturno e feriado em dobro"],["cal","Feriados","Nacionais prontos e os da sua cidade"],["fer","Férias sem multa","Prazos e aviso com 30 dias de antecedência"],["fone","Link do funcionário","Vê a escala e confirma que recebeu (no Completo)"],["diag","Diagnóstico 5×2","Se a equipe dá conta e quantos faltam"],["loja","Escala por setor","Imprime e manda cada setor separado"],["zap","Escala no WhatsApp","Texto e imagem prontos para o grupo"],["bal","Placar de justiça","Domingos e fechamentos divididos por igual"],["nuvem","Seus dados no seu Google","No seu Drive, e o RH pode assumir com segurança"]];
+$("#tudo").innerHTML=TUDO.map(function(t){return '<div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[t[0]]+'</svg></span><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>'}).join("");
+
+/* perguntas frequentes */
+var V=brl(PRECO.e_app);
+var FAQ=[["Preciso instalar alguma coisa?","Não. O Escala Certa abre no navegador do celular e do computador. Você entra com a sua conta Google (o mesmo login do Gmail) e, se quiser, salva um atalho na tela inicial."],
+["Onde ficam os dados da minha equipe?","No seu próprio Google Drive, numa pasta chamada Escala Certa. Nome, salário e escala da sua equipe ficam na sua conta, não num servidor nosso. A equipe só vê a escala dela pelo link pessoal, sem salário."],
+["Meus funcionários precisam baixar algum aplicativo?","Não. No Essencial, você manda a escala no WhatsApp ou imprime colorida para o mural. No Completo, cada pessoa recebe também um link só dela: abre no celular, sem senha, mostra a semana dela e tem o botão para pedir troca de folga."],
+["É mensalidade?","Não. Você paga uma vez só e usa em todas as semanas, sem renovação e sem cobrança por funcionário."],
+["O Essencial tem limite?","Sim: até 15 pessoas na equipe, sem plantões 12x36 e sem as funções do Completo (link de cada funcionário, função obrigatória no turno, relatório do mês). Se precisar, você passa para o Completo dentro do app pagando só a diferença, R$ 60. Nada do que já está cadastrado se perde."],
+["Preciso de ajuda para começar?","Não. No primeiro acesso, o app mostra em menos de 1 minuto onde fica cada coisa. Depois, o botão Ajuda tem o passo a passo de cada tarefa: cadastrar a equipe, montar a escala, mandar para a equipe e resolver faltas e trocas. Se ainda ficar alguma dúvida, é só chamar no WhatsApp (31) 99896-4265."],
+["Qual a diferença entre o Essencial e o Completo?","O Essencial monta a escala 5x2 de equipes de até 15 pessoas, com faltas, férias, feriados, WhatsApp, impressão e planilha. O Completo libera tudo: equipe sem limite, plantões 12x36 a 24x72, link de cada funcionário com pedido de troca, função obrigatória no turno, Quem cobre quem, Quanto custa cada caminho, Cobertura hora a hora e o relatório do mês para o contador. E traz os dois kits: o de implantação da 5x2 e o de Contratação temporária de dezembro (vendido à parte por R$ 27)."],
+["Tenho mais de uma loja. Como faço?","Marque “Tenho outra loja” no pagamento: a segunda loja sai por R$ 37 e aparece no app, em Ajustes, Suas lojas, com equipe e turnos próprios. Depois, cada loja a mais custa R$ 47 e é comprada dentro do app."],
+["Funciona para o meu tipo de negócio?","Funciona para qualquer negócio com turnos. Já vêm modelos para padaria, mercadinho, salão de beleza, restaurante, loja, farmácia, enfermagem e portaria, e você ajusta horários e quantas pessoas precisa em cada turno."],
+["Funciona com escala 12×36?","Sim, no plano Completo. Cada pessoa pode estar na 5×2 ou num plantão 12×36, 12×60, 24×48 ou 24×72. Você escolhe o plantão (dia ou noite) e o app alterna sozinho, conferindo o descanso entre um plantão e outro."],
+["O app substitui o meu contador?","Não. Ele organiza a escala pelas regras gerais de jornada, avisa o que precisa de atenção e estima custos. A folha, os acordos e a convenção coletiva da sua categoria continuam com o seu contador."],
+["E quando a regra mudar para 40 horas?","O app já sabe: a partir de 16/12/2027 ele passa a usar o limite de 40 horas sozinho, sem você pagar de novo."],
+["Como recebo o acesso?","Assim que o pagamento é confirmado, chega no seu e-mail o botão que abre o seu Escala Certa. Pix e cartão confirmam na hora; boleto, em até 3 dias úteis."],
+["E se eu não gostar?","Você tem 7 dias de garantia. É só pedir o reembolso pelo WhatsApp (31) 99896-4265 ou pelo e-mail suporte@agenciaiastudio.online e devolvemos 100% do valor."]];
+$("#faqL").innerHTML=FAQ.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("");
+
+/* demo: carrega quando chega perto */
+var ifr=$("#ifDemo"),jan=$("#janela");
+function carrega(){if(!ifr.src)ifr.src=ifr.dataset.src}
+if("IntersectionObserver" in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){carrega();o.disconnect()}},{rootMargin:"600px"}).observe(ifr)}else carrega();
+$$(".troca button").forEach(function(b){b.addEventListener("click",function(){$$(".troca button").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b?"true":"false")});jan.classList.toggle("cel",b.dataset.v==="cel")})});
+if(window.innerWidth<700){var bc=$('.troca button[data-v="cel"]');if(bc)bc.click()}
+
+/* barra fixa no celular */
+var stk=$("#stk");
+window.addEventListener("scroll",function(){var of=$("#oferta").getBoundingClientRect(),dm=$("#teste").getBoundingClientRect(),h=window.innerHeight;
+  stk.classList.toggle("on",window.scrollY>650&&!(of.top<h&&of.bottom>0)&&!(dm.top<h*.6&&dm.bottom>h*.4))},{passive:true});
+
+/* checkout (cc-order). O preço é sempre conferido no servidor. */
+var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJleWdoc3VvdGZtZWFiam5vbGtsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyODcyMzIsImV4cCI6MjA4OTg2MzIzMn0.t-U-EEltJWFJWp4TI7B-9dfUGMJmNiMe_T897Qr7xnM",FUNC="https://reyghsuotfmeabjnolkl.supabase.co/functions/v1/cc-order";
+var PLANO="e_essencial",IC_ID=null;
+try{var q=new URLSearchParams(location.search),u={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(function(k){q.get(k)&&(u[k]=q.get(k))});if(Object.keys(u).length)localStorage.setItem("cce_utm",JSON.stringify(u))}catch(e){}
+var ck=$("#ck"),fm=$("#ckf"),er=$("#ckerr"),bt=$("#ckb");
+function bumps(){return $$("[name=bump]").filter(function(i){return i.checked}).map(function(i){return i.value})}
+function total(){return PRECO[PLANO]+bumps().reduce(function(s,k){return s+BUMP[k]},0)}
+function atualiza(){var bcx=$('[name=bump][value="e_contrata"]');if(bcx){var inc=PLANO==="e_app";bcx.closest(".bump").style.display=inc?"none":"";if(inc)bcx.checked=false}$("#cktot").textContent=brl(total());$$("[name=ckpl]").forEach(function(i){i.checked=i.value===PLANO;i.parentNode.classList.toggle("on",i.checked)});$$("[name=bump]").forEach(function(i){i.closest(".bump").classList.toggle("on",i.checked)})}
+$$("[name=ckpl]").forEach(function(i){i.addEventListener("change",function(){PLANO=i.value;atualiza()})});
+$$("[name=bump]").forEach(function(i){i.addEventListener("change",function(){atualiza();if(i.checked)try{fbq("trackCustom","MarcouExtra",{extra:i.value})}catch(x){}})});
+function abrir(e){var dp=e&&e.currentTarget?e.currentTarget.getAttribute("data-plano"):null;PLANO=PRECO[dp]?dp:"e_essencial";atualiza();er.style.display="none";ck.classList.add("on");document.body.style.overflow="hidden";
+  if(!IC_ID){IC_ID="ic_"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);window.__ccIC=IC_ID;try{fbq("track","InitiateCheckout",{value:PRECO[PLANO],currency:"BRL",content_name:"Escala Certa "+PLANO,content_type:"product"},{eventID:IC_ID})}catch(x){}}
+  setTimeout(function(){$("#ck-n").focus()},60)}
+function fechar(){ck.classList.remove("on");document.body.style.overflow=""}
+$$("[data-ck]").forEach(function(b){b.addEventListener("click",abrir)});
+$("#ckx").addEventListener("click",fechar);ck.addEventListener("click",function(e){if(e.target===ck)fechar()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar()});
+function erro(t){er.textContent=t;er.style.display="block"}
+var tel=$("#ck-p");tel.addEventListener("input",function(){var v=tel.value.replace(/\D/g,"").slice(0,11);tel.value=v.length>2?"("+v.slice(0,2)+") "+(v.length>7?v.slice(2,v.length-4)+"-"+v.slice(-4):v.slice(2)):v});
+var cpf=$("#ck-c");cpf.addEventListener("input",function(){var v=cpf.value.replace(/\D/g,"").slice(0,11);cpf.value=v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2")});
+fm.addEventListener("submit",function(e){
+  e.preventDefault();er.style.display="none";
+  var a={action:"checkout",plano:PLANO,bumps:bumps(),name:fm.name.value.trim(),email:fm.email.value.trim(),phone:fm.phone.value,cpf:fm.cpf.value};
+  if(a.name.split(/\s+/).length<2)return erro("Escreva seu nome completo.");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email))return erro("Confira o seu e-mail.");
+  if(a.phone.replace(/\D/g,"").length<10)return erro("Confira o seu WhatsApp com DDD.");
+  if(a.cpf.replace(/\D/g,"").length!==11)return erro("Confira o seu CPF.");
+  try{a.utm=JSON.parse(localStorage.getItem("cce_utm")||"null")||{}}catch(x){a.utm={}}
+  try{var c=function(n){var m=document.cookie.match("(^|; )"+n+"=([^;]*)");return m?m[2]:""};a.utm.fbp=c("_fbp");a.utm.fbc=c("_fbc")||(a.utm.fbclid?"fb.1."+Date.now()+"."+a.utm.fbclid:"");a.utm.ua=navigator.userAgent;a.utm.url=location.href;if(IC_ID)a.utm.icid=IC_ID}catch(x){}
+  bt.disabled=true;bt.textContent="Gerando seu pagamento…";
+  fetch(FUNC,{method:"POST",headers:{"Content-Type":"application/json",apikey:ANON,Authorization:"Bearer "+ANON},body:JSON.stringify(a)})
+  .then(function(r){return r.json()})
+  .then(function(r){if(!r.ok||!r.invoiceUrl)throw new Error(r.error||"falha");location.href=r.invoiceUrl})
+  .catch(function(x){bt.disabled=false;bt.textContent="Ir para o pagamento";erro(x&&x.message&&x.message!=="falha"&&x.message.indexOf("fetch")<0?x.message:"Não conseguimos gerar o pagamento agora. Tente de novo em instantes.")});
+});
+})();
+</script>
+<script>
+/* 17/11/2026: a partir de 16/12/2026 os textos de prazo viram textos da regra que já vale. */
+(function(){if(Date.now()<Date.parse("2026-12-16T03:00:00Z"))return;
+var T=[["Sua loja na escala 5×2 antes de 16/12, ","Sua loja na escala 5×2 da regra nova, "],
+ ["Gostou? Use com a sua equipe hoje e chegue em 16/12 com a escala pronta.","Gostou? Use com a sua equipe hoje e deixe a escala dentro da regra nova."],
+ ["Kit de implantação até 16/12:","Kit de implantação da 5×2:"],
+ ["roteiro até 16/12 com checklist","roteiro de implantação com checklist"],
+ ["Chegue em 16/12 com a escala pronta, e não com a folha estourada.","Deixe a escala dentro da regra nova, e não a folha estourada."],
+ ["16/12 chega para todo mundo. A diferença é chegar com a escala pronta ou montando no balcão.","A regra nova já vale para todo mundo. A diferença é ter a escala certa ou montar no balcão."],
+ ["Gostou? Use com a sua equipe hoje e chegue em 16/12 com a escala pronta.","Gostou? Use com a sua equipe hoje."],
+ ["Deixar para depois parece seguro. Mas olhe o calendário: o depois é dezembro.","A regra já vale. Cada semana com a escala antiga custa dinheiro."],
+ ["Nenhum desses problemas aparece no dia 16. Eles aparecem no fim do mês, na folha.","Esses problemas não aparecem na hora. Eles aparecem no fim do mês, na folha."]];
+function troca(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=n.nodeValue,o=v;T.forEach(function(x){v=v.split(x[0]).join(x[1])});if(v!==o)n.nodeValue=v}}
+troca();setTimeout(troca,1500);
+document.title=document.title.replace("sua escala 5x2 pronta antes de 16/12","sua escala 5x2 dentro da regra nova")})();
+</script>
+<script>(function(){var b=document.getElementById("vslP"),v=document.getElementById("vslV");if(!b||!v)return;b.onclick=function(){v.controls=true;b.style.display="none";try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});try{fbq("trackCustom","VSLPlay")}catch(e){}}})();</script>
+<script>(function(){var B=document.querySelectorAll(".sm-tabs button"),F=document.querySelectorAll(".sm-papel");
+B.forEach(function(b){b.addEventListener("click",function(){B.forEach(function(x){x.classList.toggle("on",x===b)});F.forEach(function(f){f.classList.toggle("on",f.dataset.st===b.dataset.st)})})})})();
+</script>
+</body>
+</html>
